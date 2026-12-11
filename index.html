@@ -16,6 +16,7 @@
             --accent-hover: #0284c7;
             --success: #22c55e;
             --danger: #ef4444;
+            --warning: #f59e0b;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --border: #334155;
@@ -110,6 +111,11 @@
             background-color: var(--accent);
             color: #0f172a;
         }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
         .form-group {
             margin-bottom: 1rem;
         }
@@ -132,11 +138,31 @@
             outline: none;
             border-color: var(--accent);
         }
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
         .btn-submit {
             background-color: var(--accent);
             color: #0f172a;
             font-weight: 700;
             margin-top: 0.5rem;
+        }
+        .btn-agenda {
+            background-color: var(--warning);
+            color: #0f172a;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+        .schedule-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background-color: rgba(56, 189, 248, 0.08);
+            border-left: 3px solid var(--accent);
+            padding: 0.65rem 0.85rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
         }
         .services-list {
             list-style: none;
@@ -185,13 +211,59 @@
             <a href="anydesk:" onclick="iniciarAnyDesk(event)" class="btn btn-anydesk">
                 🖥️ Iniciar Sessão Remota (AnyDesk)
             </a>
-            <a href="https://wa.me/5521999999999?text=Ol%C3%A1%20F%C3%A1bio%2C%20preciso%20de%20suporte%20t%C3%A9cnico!" target="_blank" class="btn btn-whatsapp">
+            <a href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20preciso%20de%20suporte%20t%C3%A9cnico!" target="_blank" class="btn btn-whatsapp">
                 💬 WhatsApp
             </a>
-            <a href="mailto:suporte@fabiodmg.com?subject=Solicita%C3%A7%C3%A3o%20de%20Suporte" class="btn btn-email">
+            <a href="mailto:fabio.goncalves@outlook.com?subject=Solicita%C3%A7%C3%A3o%20de%20Suporte" class="btn btn-email">
                 ✉️ E-mail
             </a>
         </div>
+    </div>
+
+    <!-- Agendamento de Atendimento -->
+    <div class="card">
+        <h2>📅 Agenda de Atendimento</h2>
+        <div class="schedule-info">
+            <strong>Horários disponíveis:</strong><br>
+            • Segunda a Sexta: 18h30 às 22h00 (Remoto/Presencial)<br>
+            • Sábados e Domingos: 09h00 às 18h00
+        </div>
+        <form id="agendaForm" onsubmit="agendarAtendimento(event)">
+            <div class="form-group">
+                <label for="agendaNome">Seu Nome / Empresa</label>
+                <input type="text" id="agendaNome" required placeholder="Ex: Maria Souza">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="agendaData">Data Desejada</label>
+                    <input type="date" id="agendaData" required>
+                </div>
+                <div class="form-group">
+                    <label for="agendaHora">Horário</label>
+                    <select id="agendaHora" required>
+                        <option value="09:00">09:00 (Fim de semana)</option>
+                        <option value="10:30">10:30 (Fim de semana)</option>
+                        <option value="14:00">14:00 (Fim de semana)</option>
+                        <option value="16:00">16:00 (Fim de semana)</option>
+                        <option value="18:30" selected>18:30</option>
+                        <option value="19:30">19:30</option>
+                        <option value="20:30">20:30</option>
+                        <option value="21:00">21:00</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="agendaModalidade">Modalidade &amp; Serviço</label>
+                <select id="agendaModalidade">
+                    <option value="Atendimento Remoto (AnyDesk)">Atendimento Remoto (AnyDesk)</option>
+                    <option value="Visita Técnica Presencial (São Gonçalo / Niterói)">Visita Técnica Presencial (São Gonçalo / Niterói)</option>
+                    <option value="Formatação / Imagem Windows Otimizada">Formatação / Imagem Windows Otimizada</option>
+                    <option value="Manutenção Preventiva / Limpeza">Manutenção Preventiva / Limpeza</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-agenda">📆 Solicitar Agendamento</button>
+            <div id="agendaStatusMsg" class="status-msg"></div>
+        </form>
     </div>
 
     <!-- Abertura de Chamado -->
@@ -204,7 +276,7 @@
             </div>
             <div class="form-group">
                 <label for="contato">WhatsApp para Retorno</label>
-                <input type="tel" id="contato" required placeholder="(21) 99999-9999">
+                <input type="tel" id="contato" required placeholder="(21) 99504-2184">
             </div>
             <div class="form-group">
                 <label for="servico">Tipo de Atendimento</label>
@@ -247,6 +319,16 @@
 </footer>
 
 <script>
+    // Define a data mínima da agenda como hoje
+    window.addEventListener('DOMContentLoaded', () => {
+        const hoje = new Date().toISOString().split('T')[0];
+        const campoData = document.getElementById('agendaData');
+        if (campoData) {
+            campoData.min = hoje;
+            campoData.value = hoje;
+        }
+    });
+
     // Registro do Service Worker para funcionamento como PWA
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
@@ -263,7 +345,36 @@
         }, 1500);
     }
 
-    // Envio do chamado (integrável com Firebase / WhatsApp)
+    // Envio da solicitação de agendamento para o WhatsApp
+    function agendarAtendimento(e) {
+        e.preventDefault();
+        const nome = document.getElementById('agendaNome').value;
+        const dataRaw = document.getElementById('agendaData').value;
+        const hora = document.getElementById('agendaHora').value;
+        const modalidade = document.getElementById('agendaModalidade').value;
+
+        // Formata data YYYY-MM-DD para DD/MM/YYYY
+        const partesData = dataRaw.split('-');
+        const dataFormatada = `${partesData[2]}/${partesData[1]}/${partesData[0]}`;
+
+        const msgBox = document.getElementById('agendaStatusMsg');
+        msgBox.style.display = 'block';
+        msgBox.innerHTML = `📅 Pré-agendamento preparado para <strong>${dataFormatada} às ${hora}</strong>! Confirmando no WhatsApp...`;
+
+        const textoWpp = encodeURIComponent(
+            `*SOLICITAÇÃO DE AGENDAMENTO - FABIODMG $UPORT&*\n` +
+            `*Cliente:* ${nome}\n` +
+            `*Data:* ${dataFormatada}\n` +
+            `*Horário:* ${hora}\n` +
+            `*Atendimento:* ${modalidade}`
+        );
+
+        setTimeout(() => {
+            window.open(`https://wa.me/5521995042184?text=${textoWpp}`, '_blank');
+        }, 800);
+    }
+
+    // Envio do chamado imediato
     function enviarChamado(e) {
         e.preventDefault();
         const nome = document.getElementById('nome').value;
@@ -285,9 +396,8 @@
             `*Problema:* ${descricao}`
         );
 
-        // Substitua o número abaixo pelo seu WhatsApp oficial antes de subir no GitHub
         setTimeout(() => {
-            window.open(`https://wa.me/5521999999999?text=${textoWpp}`, '_blank');
+            window.open(`https://wa.me/5521995042184?text=${textoWpp}`, '_blank');
         }, 800);
     }
 </script>
