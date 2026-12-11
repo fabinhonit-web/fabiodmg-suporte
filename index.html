@@ -382,18 +382,56 @@
             background-color: #0f172a;
             border: 1px dashed #3b82f6;
             border-radius: 8px;
-            padding: 0.9rem;
+            padding: 0.95rem;
             text-align: center;
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .pix-box.secondary {
+            border-color: #475569;
+            background-color: rgba(15, 23, 42, 0.7);
+        }
+
+        .pix-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            margin-bottom: 0.45rem;
+        }
+
+        .pix-badge.primary {
+            background-color: rgba(37, 99, 235, 0.2);
+            color: #60a5fa;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+        }
+
+        .pix-badge.secondary {
+            background-color: rgba(148, 163, 184, 0.15);
+            color: #cbd5e1;
+            border: 1px solid rgba(148, 163, 184, 0.3);
         }
 
         .pix-key {
             font-family: monospace;
-            font-size: 0.95rem;
+            font-size: 1.05rem;
             color: #60a5fa;
             font-weight: 700;
-            margin: 0.4rem 0;
+            margin: 0.35rem 0;
             word-break: break-all;
+        }
+
+        .pix-box.secondary .pix-key {
+            color: #e2e8f0;
+        }
+
+        .btn-copy-sm {
+            margin-top: 0.55rem;
+            padding: 0.55rem 0.9rem;
+            font-size: 0.82rem;
         }
 
         .app-footer {
@@ -432,8 +470,8 @@
     </div>
 
     <nav class="nav-tabs">
-        <button class="nav-tab" onclick="selecionarAba('tab-inicio', this)">🏠 1. Início</button>
-        <button class="nav-tab active" onclick="selecionarAba('tab-chamado', this)">📋 2. Chamado</button>
+        <button class="nav-tab active" onclick="selecionarAba('tab-inicio', this)">🏠 1. Início</button>
+        <button class="nav-tab" onclick="selecionarAba('tab-chamado', this)">📋 2. Chamado</button>
         <button class="nav-tab" onclick="selecionarAba('tab-agenda', this)">📅 3. Agenda</button>
         <button class="nav-tab" onclick="selecionarAba('tab-remoto', this)">🖥️ 4. Remoto</button>
         <button class="nav-tab" onclick="selecionarAba('tab-pagamento', this)">💳 5. Pagamento</button>
@@ -443,7 +481,7 @@
     <main class="main-content">
 
         <!-- ABA 1: INÍCIO -->
-        <div id="tab-inicio" class="tab-pane">
+        <div id="tab-inicio" class="tab-pane active">
             <div class="panel-card">
                 <div class="panel-title">⚡ Atendimento Imediato &amp; Sessão Remota</div>
                 <p class="panel-subtitle">Conecte-se rapidamente ou fale direto pelo WhatsApp e E-mail.</p>
@@ -470,8 +508,8 @@
             </div>
         </div>
 
-        <!-- ABA 2: CHAMADO (COM TODAS AS OPÇÕES DE INCIDENTES E SOLICITAÇÕES DO PRINT) -->
-        <div id="tab-chamado" class="tab-pane active">
+        <!-- ABA 2: CHAMADO -->
+        <div id="tab-chamado" class="tab-pane">
             <div class="panel-card">
                 <div class="panel-title">📋 Abrir Novo Chamado Técnico</div>
                 <p class="panel-subtitle">Preencha os dados abaixo para enviar sua solicitação diretamente para o atendimento.</p>
@@ -617,14 +655,29 @@
         <div id="tab-pagamento" class="tab-pane">
             <div class="panel-card">
                 <div class="panel-title">💳 Pagamento Rápido via PIX</div>
-                <p class="panel-subtitle">Após a conclusão do serviço, você pode realizar o pagamento via PIX e enviar o comprovante no WhatsApp.</p>
+                <p class="panel-subtitle">Após a conclusão do serviço, escolha uma das chaves PIX abaixo e envie o comprovante no WhatsApp.</p>
+
+                <!-- OPÇÃO 1: CPF -->
                 <div class="pix-box">
-                    <div style="font-size: 0.78rem; color: #94a3b8;">Chave PIX (Telefone / E-mail):</div>
-                    <div id="chavePixTexto" class="pix-key">fabio.goncalves@outlook.com</div>
+                    <span class="pix-badge primary">1ª Opção • Chave PIX (CPF)</span>
+                    <div id="chavePixCpf" class="pix-key">032.284.927-61</div>
                     <div style="font-size: 0.78rem; color: #cbd5e1;">Favorecido: Fábio de Magalhães Gonçalves</div>
+                    <button type="button" class="btn-block btn-blue btn-copy-sm" onclick="copiarChavePix('032.284.927-61', 'CPF')">
+                        📋 Copiar Chave PIX (CPF)
+                    </button>
                 </div>
-                <button class="btn-block btn-blue" style="margin-bottom: 0.6rem;" onclick="copiarPix()">📋 Copiar Chave PIX</button>
-                <a href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20segue%20o%20comprovante%20de%20pagamento%20do%20suporte!" target="_blank" class="btn-block btn-green">
+
+                <!-- OPÇÃO 2: CELULAR -->
+                <div class="pix-box secondary">
+                    <span class="pix-badge secondary">2ª Opção • Chave PIX (Celular)</span>
+                    <div id="chavePixCel" class="pix-key">(21) 99504-2184</div>
+                    <div style="font-size: 0.78rem; color: #94a3b8;">Favorecido: Fábio de Magalhães Gonçalves</div>
+                    <button type="button" class="btn-block btn-dark-outline btn-copy-sm" onclick="copiarChavePix('21995042184', 'Celular')">
+                        📱 Copiar Chave PIX (Celular)
+                    </button>
+                </div>
+
+                <a href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20segue%20o%20comprovante%20de%20pagamento%20do%20suporte!" target="_blank" class="btn-block btn-green" style="margin-bottom: 0;">
                     ✅ Enviar Comprovante no WhatsApp
                 </a>
             </div>
@@ -679,7 +732,10 @@
                 deferredPrompt = null;
             });
         } else {
-            alert("Para instalar o App:\n\n• No Android/Chrome: Toque nos 3 pontinhos (⋮) > 'Instalar aplicativo'.\n• No iPhone/Safari: Toque em 'Compartilhar' (⍐) > 'Adicionar à Tela de Início'.");
+            alert("Para instalar o App:
+
+• No Android/Chrome: Toque nos 3 pontinhos (⋮) > 'Instalar aplicativo'.
+• No iPhone/Safari: Toque em 'Compartilhar' (⍐) > 'Adicionar à Tela de Início'.");
         }
     }
 
@@ -751,10 +807,14 @@
         const dataBr = partes.length === 3 ? `${partes[2]}/${partes[1]}/${partes[0]}` : dataRaw;
 
         const msg = encodeURIComponent(
-            `*SOLICITAÇÃO DE AGENDAMENTO - FABIODMG $UPORT&*\n` +
-            `*Cliente:* ${nome}\n` +
-            `*Data:* ${dataBr}\n` +
-            `*Horário:* ${hora}\n` +
+            `*SOLICITAÇÃO DE AGENDAMENTO - FABIODMG $UPORT&*
+` +
+            `*Cliente:* ${nome}
+` +
+            `*Data:* ${dataBr}
+` +
+            `*Horário:* ${hora}
+` +
             `*Modalidade:* ${modalidade}`
         );
 
@@ -770,21 +830,26 @@
         const desc = document.getElementById('chamadoDesc').value;
 
         const msg = encodeURIComponent(
-            `*NOVO CHAMADO - FABIODMG $UPORT&*\n` +
-            `*Cliente:* ${nome}\n` +
-            `*WhatsApp:* ${tel}\n` +
-            `*ID AnyDesk:* ${anydesk}\n` +
-            `*Tipo:* ${tipo}\n` +
+            `*NOVO CHAMADO - FABIODMG $UPORT&*
+` +
+            `*Cliente:* ${nome}
+` +
+            `*WhatsApp:* ${tel}
+` +
+            `*ID AnyDesk:* ${anydesk}
+` +
+            `*Tipo:* ${tipo}
+` +
             `*Descrição:* ${desc}`
         );
 
         window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank');
     }
 
-    function copiarPix() {
-        const chave = document.getElementById('chavePixTexto').textContent;
-        navigator.clipboard.writeText(chave).then(() => {
-            alert("Chave PIX copiada: " + chave);
+    function copiarChavePix(valor, tipo) {
+        navigator.clipboard.writeText(valor).then(() => {
+            alert(`Chave PIX (${tipo}) copiada com sucesso:
+${valor}`);
         });
     }
 
@@ -800,7 +865,8 @@
             "EMAIL;TYPE=PREF,INTERNET:fabio.goncalves@outlook.com",
             "URL:https://fabinhonit-web.github.io/fabiodmg-suporte/",
             "END:VCARD"
-        ].join("\r\n");
+        ].join("
+");
 
         const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
         const url = URL.createObjectURL(blob);
