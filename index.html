@@ -30,12 +30,81 @@
             --radius-sm: 8px;
         }
 
-        body.light-contrast {
-            --bg-body: #172033;
-            --bg-wrapper: #1e293b;
-            --bg-card: #243247;
-            --bg-input: #0f172a;
-            --border-color: #3b4d6b;
+        body.light-theme {
+            --bg-body: #f1f5f9;
+            --bg-wrapper: #ffffff;
+            --bg-card: #f8fafc;
+            --bg-input: #ffffff;
+            --border-color: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+        }
+
+        body.light-theme .brand-info h1,
+        body.light-theme .panel-title,
+        body.light-theme .install-instructions strong {
+            color: #0f172a;
+        }
+
+        body.light-theme .form-label,
+        body.light-theme .service-list,
+        body.light-theme .install-instructions {
+            color: #334155;
+        }
+
+        body.light-theme .input-control {
+            color: #0f172a;
+            border-color: #94a3b8;
+            background-color: #ffffff;
+        }
+
+        body.light-theme .input-control optgroup,
+        body.light-theme .input-control option {
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+
+        body.light-theme input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(0);
+        }
+
+        body.light-theme .install-instructions,
+        body.light-theme .pix-box {
+            background-color: #eff6ff;
+            border-color: #93c5fd;
+        }
+
+        body.light-theme .pix-box.secondary {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        body.light-theme .pix-key {
+            color: #1d4ed8;
+        }
+
+        body.light-theme .pix-box.secondary .pix-key {
+            color: #0f172a;
+        }
+
+        body.light-theme .btn-dark-outline {
+            background-color: #e2e8f0;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        body.light-theme .btn-dark-outline:hover {
+            background-color: #cbd5e1;
+        }
+
+        body.light-theme .nav-tab:hover {
+            color: #0f172a;
+            background-color: rgba(15, 23, 42, 0.05);
+        }
+
+        body.light-theme .nav-tab.active {
+            color: #1d4ed8;
+            background-color: rgba(37, 99, 235, 0.1);
         }
 
         * {
@@ -667,7 +736,7 @@
                 <span class="status-dot"></span>
                 <span id="statusText">Online</span>
             </div>
-            <button type="button" class="theme-btn" onclick="alternarContraste()" title="Alternar brilho">☀️</button>
+            <button type="button" id="themeBtn" class="theme-btn" onclick="alternarTema()" title="Alternar entre Modo Claro e Escuro" aria-label="Alternar tema">☀️</button>
         </div>
     </header>
 
@@ -1008,9 +1077,28 @@
         }
     }
 
-    function alternarContraste() {
-        document.body.classList.toggle('light-contrast');
+    function aplicarTemaSalvo() {
+        const temaSalvo = localStorage.getItem('fabiodmg_tema');
+        const btn = document.getElementById('themeBtn');
+        if (temaSalvo === 'claro') {
+            document.body.classList.add('light-theme');
+            if (btn) btn.textContent = '🌙';
+        } else {
+            document.body.classList.remove('light-theme');
+            if (btn) btn.textContent = '☀️';
+        }
     }
+
+    function alternarTema() {
+        const isClaro = document.body.classList.toggle('light-theme');
+        const btn = document.getElementById('themeBtn');
+        if (btn) {
+            btn.textContent = isClaro ? '🌙' : '☀️';
+        }
+        localStorage.setItem('fabiodmg_tema', isClaro ? 'claro' : 'escuro');
+    }
+
+    window.addEventListener('DOMContentLoaded', aplicarTemaSalvo);
 
     function abrirAnyDesk(e) {
         setTimeout(() => {
