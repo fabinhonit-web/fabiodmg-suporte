@@ -148,7 +148,7 @@
       cursor: pointer;
     }
 
-    /* Banner de Instalação PWA */
+    /* Banner de Instalação PWA Sempre Visível */
     .pwa-install-bar {
       background: linear-gradient(90deg, #1d4ed8 0%, #2563eb 100%);
       color: #fff;
@@ -158,19 +158,105 @@
       align-items: center;
       gap: 10px;
       font-size: 0.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .pwa-install-bar.in-app-warning {
+      background: linear-gradient(90deg, #b45309 0%, #d97706 100%);
+    }
+
+    .pwa-install-text {
+      line-height: 1.3;
+      font-weight: 600;
     }
 
     .pwa-install-bar button {
       background: #fff;
       color: #1d4ed8;
       border: none;
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: 8px;
       font-weight: 800;
       font-size: 0.76rem;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .pwa-install-bar.in-app-warning button {
+      color: #b45309;
+    }
+
+    /* Modal Visual de Instalação (iOS / WhatsApp / Fallback Android) */
+    .install-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      z-index: 120;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .install-modal-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      animation: slideUp 0.22s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(24px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .install-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .install-modal-header h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .install-modal-close {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .install-step-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .install-step-box ol {
+      padding-left: 18px;
+      margin-top: 6px;
     }
 
     /* Navegação por Abas Alinhadas */
@@ -739,10 +825,23 @@
     </div>
   </header>
 
-  <!-- Barra de Instalação Rápida como App -->
-  <div id="pwa-install-banner" class="pwa-install-bar hidden">
-    <span>📲 Instale o App de Suporte na tela inicial do celular</span>
+  <!-- Barra de Instalação Rápida Sempre Visível (Android, iPhone e Navegador WhatsApp) -->
+  <div id="pwa-install-banner" class="pwa-install-bar">
+    <span id="pwa-install-banner-text" class="pwa-install-text">📲 Instale o App de Suporte na tela inicial do celular</span>
     <button type="button" id="btn-pwa-install">Instalar App</button>
+  </div>
+
+  <!-- Modal Visual de Instrução de Instalação (para iOS, WhatsApp ou Fallback Android) -->
+  <div id="install-guide-modal" class="install-modal-overlay hidden">
+    <div class="install-modal-card">
+      <div class="install-modal-header">
+        <h3 id="install-modal-title">📲 Instalar App FABIODMG TI</h3>
+        <button type="button" class="install-modal-close" id="btn-close-install-modal">×</button>
+      </div>
+      <div id="install-modal-body" class="install-step-box"></div>
+      <button type="button" class="btn btn-outline btn-sm" id="btn-copy-app-url">Copiar Link do App</button>
+      <button type="button" class="btn btn-primary" id="btn-ok-install-modal">Entendi</button>
+    </div>
   </div>
 
   <nav class="tabs">
@@ -975,7 +1074,7 @@
         <strong>Android (Chrome):</strong> Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito &gt; <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.<br><br>
         <strong>iPhone / iPad (Safari):</strong> Toque no botão <strong>Compartilhar (□↑)</strong> na barra inferior &gt; <strong>Adicionar à Tela de Início</strong>.
       </div>
-      <button type="button" class="btn btn-primary hidden" id="btn-pwa-install-card">Instalar Aplicativo Agora</button>
+      <button type="button" class="btn btn-primary" id="btn-pwa-install-card">Instalar Aplicativo Agora</button>
     </div>
 
     <div class="card">
@@ -1061,31 +1160,127 @@
     let temFotoAnexada = false;
     let deferredPrompt = null;
 
+    // Detecção de Ambiente (Android, iOS, Navegador Interno do WhatsApp/Instagram/Facebook, Standalone)
+    const ua = navigator.userAgent || navigator.vendor || window.opera;
+    const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+    const isAndroid = /android/i.test(ua);
+    const isInAppBrowser = /WhatsApp|FBAN|FBAV|Instagram|Line|MicroMessenger/i.test(ua) || (isAndroid && /; wv\)/i.test(ua));
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+    const installBanner = document.getElementById("pwa-install-banner");
+    const installBannerText = document.getElementById("pwa-install-banner-text");
+    const btnPwaInstall = document.getElementById("btn-pwa-install");
+    const btnPwaInstallCard = document.getElementById("btn-pwa-install-card");
+    const installModal = document.getElementById("install-guide-modal");
+    const installModalTitle = document.getElementById("install-modal-title");
+    const installModalBody = document.getElementById("install-modal-body");
+
+    // Configura a barra sempre visível de acordo com o dispositivo/navegador
+    function configurarBarraInstalacao() {
+      if (isStandalone) {
+        // Já está rodando como App instalado na tela inicial
+        installBanner.classList.add("hidden");
+        return;
+      }
+
+      installBanner.classList.remove("hidden");
+
+      if (isInAppBrowser) {
+        installBanner.classList.add("in-app-warning");
+        installBannerText.textContent = "⚠️ Você abriu pelo WhatsApp. Abra no navegador para instalar:";
+        btnPwaInstall.textContent = "Como Instalar";
+      } else if (isIOS) {
+        installBannerText.textContent = "🍎 Adicione o App FABIODMG TI na tela inicial do iPhone:";
+        btnPwaInstall.textContent = "Instalar App";
+      } else if (isAndroid) {
+        installBannerText.textContent = "📲 Instale o App de Suporte na tela inicial do celular";
+        btnPwaInstall.textContent = "Instalar App";
+      } else {
+        installBannerText.textContent = "💻 Instale o App de Suporte no seu computador ou celular";
+        btnPwaInstall.textContent = "Instalar App";
+      }
+    }
+
+    function abrirModalInstrucaoInstalacao() {
+      if (isInAppBrowser) {
+        installModalTitle.textContent = "🌐 Abra no Navegador Oficial";
+        if (isIOS) {
+          installModalBody.innerHTML =
+            "O navegador interno do WhatsApp não permite instalar aplicativos.<br><ol>" +
+            "<li>Toque no ícone da <strong>bússola do Safari</strong> no canto inferior direito da tela.</li>" +
+            "<li>Quando abrir no Safari, toque em <strong>Compartilhar (□↑)</strong> &gt; <strong>Adicionar à Tela de Início</strong>.</li></ol>";
+        } else {
+          installModalBody.innerHTML =
+            "O navegador interno do WhatsApp não permite instalar aplicativos.<br><ol>" +
+            "<li>Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito desta tela.</li>" +
+            "<li>Selecione <strong>Abrir no navegador</strong> (ou <strong>Abrir no Chrome</strong>).</li>" +
+            "<li>No Chrome, toque no botão azul <strong>Instalar App</strong>.</li></ol>";
+        }
+      } else if (isIOS) {
+        installModalTitle.textContent = "🍎 Instalar no iPhone / iPad";
+        installModalBody.innerHTML =
+          "Siga os 3 passos rápidos no <strong>Safari</strong>:<ol>" +
+          "<li>Toque no botão <strong>Compartilhar (□↑)</strong> na barra inferior do Safari.</li>" +
+          "<li>Role as opções para baixo e toque em <strong>Adicionar à Tela de Início</strong>.</li>" +
+          "<li>Confirme em <strong>Adicionar</strong> no canto superior direito.</li></ol>";
+      } else if (isAndroid) {
+        installModalTitle.textContent = "📱 Instalar no Android (Chrome)";
+        installModalBody.innerHTML =
+          "Se a janela automática não abriu, instale pelo menu do <strong>Chrome</strong>:<ol>" +
+          "<li>Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito do navegador.</li>" +
+          "<li>Toque em <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.</li>" +
+          "<li>Toque em <strong>Instalar</strong> para criar o ícone <strong>FABIODMG TI</strong>.</li></ol>";
+      } else {
+        installModalTitle.textContent = "💻 Instalar no Computador";
+        installModalBody.innerHTML =
+          "No <strong>Google Chrome</strong> ou <strong>Microsoft Edge</strong>:<ol>" +
+          "<li>Clique no ícone de <strong>Instalar aplicativo (🖥️+)</strong> na barra de endereço à direita, ou abra o menu <strong>(⋮) &gt; Salvar e compartilhar &gt; Instalar página como app</strong>.</li></ol>";
+      }
+      installModal.classList.remove("hidden");
+    }
+
     // Captura evento nativo de instalação PWA no Android / Chrome / Edge
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
       deferredPrompt = e;
-      document.getElementById("pwa-install-banner").classList.remove("hidden");
-      document.getElementById("btn-pwa-install-card").classList.remove("hidden");
+      installBanner.classList.remove("hidden");
     });
 
     async function acionarInstalacaoPWA() {
-      if (!deferredPrompt) {
-        showToast("Use o menu do navegador > 'Adicionar à tela inicial'.");
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice.outcome === "accepted") {
+          installBanner.classList.add("hidden");
+          showToast("✅ App instalado na tela inicial!");
+        }
+        deferredPrompt = null;
         return;
       }
-      deferredPrompt.prompt();
-      const choice = await deferredPrompt.userChoice;
-      if (choice.outcome === "accepted") {
-        document.getElementById("pwa-install-banner").classList.add("hidden");
-        document.getElementById("btn-pwa-install-card").classList.add("hidden");
-        showToast("✅ App instalado na tela inicial!");
-      }
-      deferredPrompt = null;
+      // Para iOS, navegador interno do WhatsApp ou quando o Chrome ainda não disparou o prompt nativo
+      abrirModalInstrucaoInstalacao();
     }
 
-    document.getElementById("btn-pwa-install").addEventListener("click", acionarInstalacaoPWA);
-    document.getElementById("btn-pwa-install-card").addEventListener("click", acionarInstalacaoPWA);
+    btnPwaInstall.addEventListener("click", acionarInstalacaoPWA);
+    btnPwaInstallCard.addEventListener("click", acionarInstalacaoPWA);
+    document.getElementById("btn-close-install-modal").addEventListener("click", function () {
+      installModal.classList.add("hidden");
+    });
+    document.getElementById("btn-ok-install-modal").addEventListener("click", function () {
+      installModal.classList.add("hidden");
+    });
+    document.getElementById("btn-copy-app-url").addEventListener("click", function () {
+      const urlAtual = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(urlAtual).then(function () {
+          showToast("🔗 Link do app copiado!");
+        }).catch(function () {
+          copiarFallback(urlAtual);
+        });
+      } else {
+        copiarFallback(urlAtual);
+      }
+    });
 
     function showToast(texto) {
       const toast = document.getElementById("toast");
@@ -1240,7 +1435,6 @@
 
     // Telemetria
     function obterTelemetriaDispositivo() {
-      const ua = navigator.userAgent;
       let so = "Desconhecido";
       if (/Windows NT 10.0/.test(ua)) so = "Windows 10/11";
       else if (/Windows/.test(ua)) so = "Windows";
@@ -1250,7 +1444,8 @@
       else if (/Linux/.test(ua)) so = "Linux";
 
       let nav = "Navegador Padrão";
-      if (/Edg\//.test(ua)) nav = "Microsoft Edge";
+      if (/WhatsApp/.test(ua)) nav = "Navegador WhatsApp";
+      else if (/Edg\//.test(ua)) nav = "Microsoft Edge";
       else if (/Chrome\//.test(ua) && !/Edg\//.test(ua)) nav = "Google Chrome";
       else if (/Safari\//.test(ua) && !/Chrome\//.test(ua)) nav = "Apple Safari";
       else if (/Firefox\//.test(ua)) nav = "Mozilla Firefox";
@@ -1410,7 +1605,7 @@
       ta.select();
       document.execCommand("copy");
       document.body.removeChild(ta);
-      showToast("📋 Relatório completo copiado!");
+      showToast("📋 Copiado para a área de transferência!");
     }
 
     function adicionarBalaoChat(texto, autor) {
@@ -1482,12 +1677,11 @@
     });
 
     function detectarDispositivoAutomatico() {
-      const ua = navigator.userAgent || navigator.vendor || window.opera;
       const badge = document.getElementById("device-detected-label");
-      if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+      if (isIOS) {
         badge.textContent = "Dispositivo detectado: iPhone / iPad (iOS)";
         selecionarDispositivo("ios");
-      } else if (/android/i.test(ua)) {
+      } else if (isAndroid) {
         badge.textContent = "Dispositivo detectado: Smartphone Android";
         selecionarDispositivo("android");
       } else {
@@ -1617,6 +1811,7 @@
     });
 
     // Inicialização
+    configurarBarraInstalacao();
     atualizarLabelsProtocolo();
     carregarCadastroSalvo();
     renderizarHistoricoChamados();
