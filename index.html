@@ -259,25 +259,27 @@
       margin-top: 6px;
     }
 
-    /* Navegação por Abas Alinhadas (5 Abas) */
+    /* Navegação por Abas Alinhadas (6 Abas com Agenda) */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       background: var(--card-bg);
       border-bottom: 1px solid var(--border);
     }
 
     .tab-btn {
-      padding: 12px 2px;
+      padding: 11px 1px;
       border: none;
       background: transparent;
-      font-size: 0.72rem;
+      font-size: 0.67rem;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
       border-bottom: 3px solid transparent;
       text-align: center;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tab-btn.active {
@@ -356,6 +358,7 @@
     input[type="text"],
     input[type="tel"],
     input[type="email"],
+    input[type="date"],
     select,
     textarea {
       width: 100%;
@@ -543,6 +546,211 @@
       flex-shrink: 0;
     }
 
+    /* Calendário Interativo de Agendamento & Política de Horários */
+    .calendar-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .availability-rules-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .avail-rule-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .dot-ind {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .sla-badge {
+      background: rgba(37, 99, 235, 0.1);
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      color: var(--primary);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cal-month-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      text-transform: capitalize;
+    }
+
+    .cal-nav-btn {
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .cal-day-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      position: relative;
+    }
+
+    .cal-day-cell.empty {
+      border: none;
+      background: transparent;
+      cursor: default;
+    }
+
+    .cal-day-cell.past {
+      opacity: 0.38;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .cal-day-cell.avail-weekday {
+      border-color: rgba(22, 163, 74, 0.45);
+    }
+
+    .cal-day-cell.avail-weekend-holiday {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .cal-day-cell.selected {
+      background: var(--primary) !important;
+      color: #fff !important;
+      border-color: var(--primary) !important;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+    }
+
+    .cal-day-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .slot-btn {
+      min-height: 44px;
+      padding: 6px 4px;
+      border-radius: 9px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .slot-btn small {
+      font-size: 0.63rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .slot-btn.active {
+      background: rgba(22, 163, 74, 0.16);
+      border-color: #16a34a;
+      color: #15803d;
+    }
+
+    body.dark-mode .slot-btn.active {
+      color: #4ade80;
+    }
+
+    .remote-only-alert {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #b45309;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    body.dark-mode .remote-only-alert {
+      color: #fbbf24;
+    }
+
+    .schedule-summary-box {
+      background: rgba(37, 99, 235, 0.08);
+      border: 1px dashed var(--primary);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+
     /* Preview Foto */
     .photo-preview-box {
       margin-top: 6px;
@@ -656,7 +864,7 @@
     }
 
     .pay-method-btn {
-      min-height: 48px;
+      min-height: 52px;
       padding: 10px 8px;
       border-radius: 10px;
       border: 1.5px solid var(--input-border);
@@ -701,7 +909,7 @@
 
     .pix-key-line {
       font-family: monospace;
-      font-size: 0.88rem;
+      font-size: 0.94rem;
       font-weight: 700;
       background: #0f172a;
       color: #4ade80;
@@ -967,11 +1175,12 @@
   </div>
 
   <nav class="tabs">
-    <button type="button" class="tab-btn active" data-tab="chamado">1. Chamado</button>
-    <button type="button" class="tab-btn" data-tab="remoto">2. Remoto</button>
-    <button type="button" class="tab-btn" data-tab="pagamento">3. Pagamento</button>
-    <button type="button" class="tab-btn" data-tab="chat">4. Chat</button>
-    <button type="button" class="tab-btn" data-tab="historico">5. Mais</button>
+    <button type="button" class="tab-btn active" data-tab="chamado">1.Chamado</button>
+    <button type="button" class="tab-btn" data-tab="agenda">2.Agenda</button>
+    <button type="button" class="tab-btn" data-tab="remoto">3.Remoto</button>
+    <button type="button" class="tab-btn" data-tab="pagamento">4.Pagar</button>
+    <button type="button" class="tab-btn" data-tab="chat">5.Chat</button>
+    <button type="button" class="tab-btn" data-tab="historico">6.Mais</button>
   </nav>
 
   <!-- TELA 1: ABERTURA DE CHAMADO -->
@@ -1074,9 +1283,15 @@
         </div>
       </div>
 
+      <!-- Resumo de Agendamento Selecionado -->
+      <div id="chamado-agenda-badge" class="schedule-summary-box">
+        📅 <strong>Agendamento:</strong> <span id="chamado-agenda-texto">Seg–Sex após as 18:00 | Sáb, Dom e Feriados: Remoto sob consulta (Resp. até 2h)</span>
+        <br><button type="button" id="btn-chamado-ir-agenda" style="margin-top:4px; background:none; border:none; color:var(--primary); font-weight:800; text-decoration:underline; cursor:pointer; font-size:0.78rem;">Escolher melhor data e horário no calendário →</button>
+      </div>
+
       <div class="mini-payment-notice">
         💳 <strong>Taxa de Atendimento Remoto:</strong> Caso o acesso remoto seja aceito e aprovado por você, será cobrada uma taxa antecipada de <strong>R$ 50,00</strong> (sujeita à conclusão com sucesso da demanda; <strong>devolução imediata</strong> caso o problema não seja resolvido).
-        <br><button type="button" id="btn-link-ir-pagamento" style="margin-top:6px; background:none; border:none; color:var(--primary); font-weight:800; text-decoration:underline; cursor:pointer; font-size:0.78rem;">Ver opções de pagamento e termos completos →</button>
+        <br><button type="button" id="btn-link-ir-pagamento" style="margin-top:6px; background:none; border:none; color:var(--primary); font-weight:800; text-decoration:underline; cursor:pointer; font-size:0.78rem;">Ver opções de pagamento (PIX Celular ou CPF) e termos →</button>
       </div>
 
       <div class="actions-stack">
@@ -1087,7 +1302,86 @@
     </div>
   </section>
 
-  <!-- TELA 2: ACESSO REMOTO INTELIGENTE -->
+  <!-- TELA 2: CALENDÁRIO DE AGENDAMENTO & DISPONIBILIDADE -->
+  <section id="tab-agenda" class="screen">
+    <div class="calendar-card">
+      <div class="card-header-text">
+        <h2>📅 Calendário &amp; Disponibilidade Técnica</h2>
+        <p>Selecione a melhor data para alinharmos o atendimento conforme a janela de disponibilidade:</p>
+      </div>
+
+      <div class="availability-rules-box">
+        <div class="avail-rule-row">
+          <span class="dot-ind" style="background:#16a34a;"></span>
+          <span><strong>Segunda a Sexta (após as 18:00):</strong> Atendimento mediante <strong>agendamento prévio a combinar</strong> (Remoto ou Presencial).</span>
+        </div>
+        <div class="avail-rule-row">
+          <span class="dot-ind" style="background:#f59e0b;"></span>
+          <span><strong>Sábados, Domingos e Feriados:</strong> Somente chamados com <strong>atendimento remoto</strong>, mediante <strong>consulta de disponibilidade</strong>.</span>
+        </div>
+        <div class="sla-badge">
+          ⏱️ Tempo de resposta para consulta e retorno: <strong>até 2 horas</strong>
+        </div>
+      </div>
+
+      <div class="cal-header">
+        <button type="button" class="cal-nav-btn" id="btn-cal-prev">◀</button>
+        <span class="cal-month-title" id="cal-month-label">Dezembro 2026</span>
+        <button type="button" class="cal-nav-btn" id="btn-cal-next">▶</button>
+      </div>
+
+      <div class="cal-weekdays">
+        <span>Dom</span>
+        <span>Seg</span>
+        <span>Ter</span>
+        <span>Qua</span>
+        <span>Qui</span>
+        <span>Sex</span>
+        <span>Sáb</span>
+      </div>
+
+      <div class="cal-days-grid" id="cal-days-container"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header-text">
+        <h2>⏰ Horários &amp; Condições do Dia</h2>
+        <p id="selected-date-label">Selecione uma data no calendário acima.</p>
+      </div>
+
+      <div id="weekend-holiday-alert" class="remote-only-alert hidden">
+        🌐 <strong>Sábado, Domingo ou Feriado:</strong> Nesta data realizamos <strong>somente atendimento remoto</strong> (AnyDesk / Compartilhamento de Tela), sujeito à consulta de disponibilidade com retorno em <strong>até 2 horas</strong>.
+      </div>
+
+      <div class="slots-grid" id="cal-slots-container"></div>
+
+      <div class="form-group">
+        <label for="agenda-modalidade">Modalidade de Atendimento</label>
+        <select id="agenda-modalidade">
+          <option value="Acesso Remoto (AnyDesk / Tela)">Acesso Remoto (AnyDesk / Tela)</option>
+          <option value="Atendimento Presencial (Seg–Sex após 18h a combinar)">Atendimento Presencial (Seg–Sex após 18h a combinar)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="agenda-obs">Flexibilidade / Observação para Combinar (Opcional)</label>
+        <input type="text" id="agenda-obs" placeholder="Ex: Podemos combinar a partir das 18:30 ou às 20:00" />
+      </div>
+
+      <div class="schedule-summary-box">
+        <strong>Resumo da Solicitação de Horário:</strong><br>
+        <span id="agenda-resumo-final">Nenhuma data selecionada ainda.</span>
+      </div>
+
+      <div class="actions-stack">
+        <button type="button" class="btn btn-whatsapp" id="btn-agenda-whatsapp">Consultar / Combinar Horário no WhatsApp</button>
+        <button type="button" class="btn btn-primary" id="btn-agenda-add-calendar">Salvar Lembrete na Minha Agenda (.ics)</button>
+        <button type="button" class="btn btn-email" id="btn-agenda-email">Consultar Disponibilidade por E-mail</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 3: ACESSO REMOTO INTELIGENTE -->
   <section id="tab-remoto" class="screen">
     <div class="card">
       <span class="detected-badge" id="device-detected-label">Detectando dispositivo...</span>
@@ -1167,7 +1461,7 @@
     </div>
   </section>
 
-  <!-- TELA 3: PAGAMENTO & POLÍTICA DE GARANTIA -->
+  <!-- TELA 4: PAGAMENTO & POLÍTICA DE GARANTIA -->
   <section id="tab-pagamento" class="screen">
     <div class="payment-policy-card">
       <div class="card-header-text">
@@ -1193,31 +1487,31 @@
     <div class="card">
       <div class="card-header-text">
         <h2>Escolha a Forma de Pagamento</h2>
-        <p>Selecione como deseja efetuar o pagamento antecipado de <strong>R$ 50,00</strong>:</p>
+        <p>Selecione a chave PIX ou outra modalidade para pagar a taxa de <strong>R$ 50,00</strong>:</p>
       </div>
 
       <div class="pay-methods-grid">
-        <button type="button" class="pay-method-btn active" data-pay="PIX (Aprovação Imediata)">
-          ⚡ PIX Instantâneo
-          <small>Liberação na hora</small>
+        <button type="button" class="pay-method-btn active" data-pay="PIX (Chave Celular: 21995042184)" data-pix-type="celular">
+          ⚡ PIX (Celular)
+          <small>Chave: 21995042184</small>
         </button>
-        <button type="button" class="pay-method-btn" data-pay="Cartão de Crédito (Link de Pagamento)">
+        <button type="button" class="pay-method-btn" data-pay="PIX (Chave CPF: 032.284.927-61)" data-pix-type="cpf">
+          🪪 PIX (CPF)
+          <small>Chave: 032.284.927-61</small>
+        </button>
+        <button type="button" class="pay-method-btn" data-pay="Cartão de Crédito (Link de Pagamento)" data-pix-type="none">
           💳 Cartão de Crédito
           <small>Solicitar link seguro</small>
         </button>
-        <button type="button" class="pay-method-btn" data-pay="Cartão de Débito (Link / Maquininha)">
-          🏧 Cartão de Débito
-          <small>Solicitar link seguro</small>
-        </button>
-        <button type="button" class="pay-method-btn" data-pay="Transferência Bancária (TED / DOC)">
-          🏦 Transferência
-          <small>Dados bancários no WhatsApp</small>
+        <button type="button" class="pay-method-btn" data-pay="Cartão de Débito / Transferência" data-pix-type="none">
+          🏦 Débito / TED
+          <small>Dados no WhatsApp</small>
         </button>
       </div>
 
-      <!-- Bloco PIX Direto -->
+      <!-- Bloco PIX Direto Dinâmico (Celular ou CPF) -->
       <div id="pix-details-box" class="pix-box">
-        <div style="font-size:0.8rem; font-weight:700; color:var(--text);">Chave PIX (Celular / WhatsApp):</div>
+        <div id="pix-label-title" style="font-size:0.8rem; font-weight:700; color:var(--text);">Chave PIX (Celular / WhatsApp):</div>
         <div class="pix-key-line" id="pix-key-value">21995042184</div>
         <div style="font-size:0.75rem; color:var(--muted); text-align:center;">Favorecido: <strong>Fábio de Magalhães Gonçalves (FABIODMG $UPORT&)</strong> • Valor: <strong>R$ 50,00</strong></div>
         <button type="button" class="btn btn-outline btn-sm" id="btn-copy-pix">📋 Copiar Chave PIX (21995042184)</button>
@@ -1235,7 +1529,7 @@
     </div>
   </section>
 
-  <!-- TELA 4: CHAT & RESUMO DO CHAMADO -->
+  <!-- TELA 5: CHAT & RESUMO DO CHAMADO -->
   <section id="tab-chat" class="screen">
     <div class="protocol-box">
       <div class="protocol-info">
@@ -1264,7 +1558,7 @@
     </div>
   </section>
 
-  <!-- TELA 5: HISTÓRICO, CONTATO VCARD, TELEMETRIA E MODO TÉCNICO -->
+  <!-- TELA 6: HISTÓRICO, CONTATO VCARD, TELEMETRIA E MODO TÉCNICO -->
   <section id="tab-historico" class="screen">
     <div class="card">
       <div class="card-header-text">
@@ -1351,7 +1645,9 @@
       marca: "FABIODMG $UPORT&",
       whatsappNumero: "5521995042184",
       emailSuporte: "fabio.goncalves@outlook.com",
-      chavePix: "21995042184",
+      chavePixCelular: "21995042184",
+      chavePixCpf: "032.284.927-61",
+      chavePixCpfLimpa: "03228492761",
       taxaRemota: "R$ 50,00"
     };
 
@@ -1359,10 +1655,37 @@
     let urgenciaSelecionada = "Normal";
     let anydeskIDAtual = "";
     let dispositivoSelecionado = "pc";
-    let formaPagamentoSelecionada = "PIX (Aprovação Imediata)";
+    let formaPagamentoSelecionada = "PIX (Chave Celular: 21995042184)";
+    let chavePixAtualParaCopiar = CONFIG.chavePixCelular;
     let historicoMensagens = [];
     let temFotoAnexada = false;
     let deferredPrompt = null;
+
+    // Estado do Calendário & Feriados Nacionais (MM-DD)
+    const feriadosFixos = [
+      "01-01", // Confraternização Universal
+      "04-21", // Tiradentes
+      "05-01", // Dia do Trabalho
+      "09-07", // Independência do Brasil
+      "10-12", // Nossa Senhora Aparecida
+      "11-02", // Finados
+      "11-15", // Proclamação da República
+      "11-20", // Consciência Negra
+      "12-25"  // Natal
+    ];
+
+    function verificarFimDeSemanaOuFeriado(dateObj) {
+      const diaSemana = dateObj.getDay();
+      const mmdd = String(dateObj.getMonth() + 1).padStart(2, "0") + "-" + String(dateObj.getDate()).padStart(2, "0");
+      return (diaSemana === 0 || diaSemana === 6 || feriadosFixos.indexOf(mmdd) !== -1);
+    }
+
+    const hoje = new Date();
+    hoje.setHours(0, 0, 0, 0);
+    let calAnoAtual = hoje.getFullYear();
+    let calMesAtual = hoje.getMonth();
+    let dataAgendadaObj = new Date(hoje.getTime());
+    let horarioAgendadoStr = "";
 
     // Detecção de Ambiente
     const ua = navigator.userAgent || navigator.vendor || window.opera;
@@ -1523,6 +1846,10 @@
       });
     });
 
+    document.getElementById("btn-chamado-ir-agenda").addEventListener("click", function () {
+      switchTab("agenda");
+    });
+
     document.getElementById("btn-link-ir-pagamento").addEventListener("click", function () {
       switchTab("pagamento");
     });
@@ -1531,7 +1858,269 @@
       switchTab("pagamento");
     });
 
-    // Tema Claro / Escuro
+    // ==========================================
+    // CALENDÁRIO INTERATIVO & REGRA DE DISPONIBILIDADE
+    // ==========================================
+    const mesesNomes = [
+      "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+      "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+    ];
+    const diasSemanaNomes = [
+      "Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira",
+      "Quinta-feira", "Sexta-feira", "Sábado"
+    ];
+
+    function formatarDataBR(dateObj) {
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const y = dateObj.getFullYear();
+      return d + "/" + m + "/" + y;
+    }
+
+    function obterTextoAgendamentoCompleto() {
+      if (!dataAgendadaObj || !horarioAgendadoStr) {
+        return "Seg–Sex após as 18:00 (agendamento prévio) | Sáb, Dom e Feriados: Remoto sob consulta (Resp. até 2h)";
+      }
+      const isEspecial = verificarFimDeSemanaOuFeriado(dataAgendadaObj);
+      const modalidade = isEspecial
+        ? "Somente Atendimento Remoto (Sob consulta • Resp. até 2h)"
+        : document.getElementById("agenda-modalidade").value;
+      const obs = document.getElementById("agenda-obs").value.trim();
+      const diaSemana = diasSemanaNomes[dataAgendadaObj.getDay()];
+      return formatarDataBR(dataAgendadaObj) + " (" + diaSemana + ") • " + horarioAgendadoStr + " • " + modalidade + (obs ? " (" + obs + ")" : "");
+    }
+
+    function atualizarResumoAgendamento() {
+      const resumo = obterTextoAgendamentoCompleto();
+      document.getElementById("agenda-resumo-final").textContent = resumo;
+      document.getElementById("chamado-agenda-texto").textContent = resumo;
+    }
+
+    function renderizarHorariosDoDia(dateObj) {
+      const container = document.getElementById("cal-slots-container");
+      const labelDia = document.getElementById("selected-date-label");
+      const alertEspecial = document.getElementById("weekend-holiday-alert");
+      const selectModalidade = document.getElementById("agenda-modalidade");
+
+      const diaSemanaIdx = dateObj.getDay();
+      const isEspecial = verificarFimDeSemanaOuFeriado(dateObj);
+
+      labelDia.textContent = "Data selecionada: " + formatarDataBR(dateObj) + " (" + diasSemanaNomes[diaSemanaIdx] + ")";
+
+      if (isEspecial) {
+        alertEspecial.classList.remove("hidden");
+        selectModalidade.value = "Acesso Remoto (AnyDesk / Tela)";
+        selectModalidade.disabled = true;
+      } else {
+        alertEspecial.classList.add("hidden");
+        selectModalidade.disabled = false;
+      }
+
+      const slots = isEspecial
+        ? [
+            { hora: "09:00 – 12:00", turno: "Manhã (Remoto)" },
+            { hora: "13:00 – 17:00", turno: "Tarde (Remoto)" },
+            { hora: "18:00 – 21:00", turno: "Noite (Remoto)" },
+            { hora: "A combinar", turno: "Consultar disp." }
+          ]
+        : [
+            { hora: "18:00", turno: "Após exped." },
+            { hora: "18:30", turno: "Noite" },
+            { hora: "19:00", turno: "Noite" },
+            { hora: "19:30", turno: "Noite" },
+            { hora: "20:00", turno: "Noite" },
+            { hora: "20:30", turno: "Noite" },
+            { hora: "21:00", turno: "Noite" },
+            { hora: "A combinar", turno: "Após 18:00" }
+          ];
+
+      if (!horarioAgendadoStr || !slots.some(function (s) { return s.hora === horarioAgendadoStr; })) {
+        horarioAgendadoStr = slots[0].hora;
+      }
+
+      container.innerHTML = "";
+      slots.forEach(function (slot) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot-btn" + (slot.hora === horarioAgendadoStr ? " active" : "");
+        btn.innerHTML = "<span>" + slot.hora + "</span><small>" + slot.turno + "</small>";
+        btn.addEventListener("click", function () {
+          horarioAgendadoStr = slot.hora;
+          document.querySelectorAll(".slot-btn").forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
+          atualizarResumoAgendamento();
+        });
+        container.appendChild(btn);
+      });
+
+      atualizarResumoAgendamento();
+    }
+
+    function renderizarCalendario() {
+      const container = document.getElementById("cal-days-container");
+      const monthLabel = document.getElementById("cal-month-label");
+      monthLabel.textContent = mesesNomes[calMesAtual] + " " + calAnoAtual;
+
+      container.innerHTML = "";
+      const primeiroDiaSemana = new Date(calAnoAtual, calMesAtual, 1).getDay();
+      const totalDiasMes = new Date(calAnoAtual, calMesAtual + 1, 0).getDate();
+
+      for (let i = 0; i < primeiroDiaSemana; i++) {
+        const vazio = document.createElement("div");
+        vazio.className = "cal-day-cell empty";
+        container.appendChild(vazio);
+      }
+
+      for (let dia = 1; dia <= totalDiasMes; dia++) {
+        const cellDate = new Date(calAnoAtual, calMesAtual, dia);
+        cellDate.setHours(0, 0, 0, 0);
+
+        const cellBtn = document.createElement("button");
+        cellBtn.type = "button";
+        cellBtn.className = "cal-day-cell";
+
+        const isPast = cellDate.getTime() < hoje.getTime();
+        const isEspecial = verificarFimDeSemanaOuFeriado(cellDate);
+        const isSelected = dataAgendadaObj && cellDate.getTime() === dataAgendadaObj.getTime();
+
+        if (isPast) {
+          cellBtn.classList.add("past");
+          cellBtn.disabled = true;
+          cellBtn.textContent = dia;
+        } else {
+          cellBtn.classList.add(isEspecial ? "avail-weekend-holiday" : "avail-weekday");
+          if (isSelected) cellBtn.classList.add("selected");
+
+          const dotColor = isSelected ? "#ffffff" : (isEspecial ? "#f59e0b" : "#16a34a");
+          cellBtn.innerHTML = '<span>' + dia + '</span><span class="cal-day-dot" style="background:' + dotColor + ';"></span>';
+
+          cellBtn.addEventListener("click", function () {
+            dataAgendadaObj = new Date(calAnoAtual, calMesAtual, dia);
+            renderizarCalendario();
+            renderizarHorariosDoDia(dataAgendadaObj);
+          });
+        }
+
+        container.appendChild(cellBtn);
+      }
+    }
+
+    document.getElementById("btn-cal-prev").addEventListener("click", function () {
+      if (calAnoAtual === hoje.getFullYear() && calMesAtual <= hoje.getMonth()) {
+        showToast("Você já está no mês atual.");
+        return;
+      }
+      calMesAtual--;
+      if (calMesAtual < 0) {
+        calMesAtual = 11;
+        calAnoAtual--;
+      }
+      renderizarCalendario();
+    });
+
+    document.getElementById("btn-cal-next").addEventListener("click", function () {
+      calMesAtual++;
+      if (calMesAtual > 11) {
+        calMesAtual = 0;
+        calAnoAtual++;
+      }
+      renderizarCalendario();
+    });
+
+    document.getElementById("agenda-modalidade").addEventListener("change", atualizarResumoAgendamento);
+    document.getElementById("agenda-obs").addEventListener("input", atualizarResumoAgendamento);
+
+    document.getElementById("btn-agenda-whatsapp").addEventListener("click", function () {
+      if (!validarCamposObrigatorios()) return;
+      const d = obterDadosChamado();
+      const nl = "\n";
+      const agendamento = obterTextoAgendamentoCompleto();
+      const mensagem = "Olá! Gostaria de consultar disponibilidade e combinar o agendamento de suporte técnico (" + CONFIG.marca + ")." + nl +
+        "*Protocolo:* #" + protocoloAtual + nl +
+        "*Solicitante:* " + d.nome + nl +
+        "*Celular:* " + d.celular + nl +
+        "*Data e Horário Propostos:* " + agendamento + nl +
+        "*Serviço / Demanda:* " + d.categoria + nl +
+        "_Ciente do prazo de resposta de até 2 horas._";
+      window.location.href = "https://wa.me/" + CONFIG.whatsappNumero + "?text=" + encodeURIComponent(mensagem);
+    });
+
+    document.getElementById("btn-agenda-email").addEventListener("click", function () {
+      if (!validarCamposObrigatorios()) return;
+      const d = obterDadosChamado();
+      const nl = "\n";
+      const agendamento = obterTextoAgendamentoCompleto();
+      const assunto = "[Consulta Agendamento TI] #" + protocoloAtual + " - " + formatarDataBR(dataAgendadaObj);
+      const corpo = "Protocolo: #" + protocoloAtual + nl +
+        "Solicitante: " + d.nome + nl +
+        "Celular: " + d.celular + nl +
+        "Data e Horário Propostos: " + agendamento + nl +
+        "Serviço / Demanda: " + d.categoria + nl +
+        "Descrição: " + d.desc + nl +
+        "Prazo de resposta: até 2 horas.";
+      window.location.href = "mailto:" + CONFIG.emailSuporte + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
+    });
+
+    document.getElementById("btn-agenda-add-calendar").addEventListener("click", function () {
+      if (!dataAgendadaObj || !horarioAgendadoStr) {
+        showToast("⚠️ Selecione uma data e horário primeiro.");
+        return;
+      }
+      const matchHora = horarioAgendadoStr.match(/(\d{2}):(\d{2})/);
+      const horaIni = matchHora ? parseInt(matchHora[1], 10) : 18;
+      const minIni = matchHora ? parseInt(matchHora[2], 10) : 0;
+
+      const inicio = new Date(
+        dataAgendadaObj.getFullYear(),
+        dataAgendadaObj.getMonth(),
+        dataAgendadaObj.getDate(),
+        horaIni,
+        minIni,
+        0
+      );
+      const fim = new Date(inicio.getTime() + 60 * 60 * 1000);
+
+      function toICSDate(dt) {
+        return dt.getFullYear() +
+          String(dt.getMonth() + 1).padStart(2, "0") +
+          String(dt.getDate()).padStart(2, "0") + "T" +
+          String(dt.getHours()).padStart(2, "0") +
+          String(dt.getMinutes()).padStart(2, "0") + "00";
+      }
+
+      const nl = "\r\n";
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//FABIODMG SUPORTE//Agenda TI//PT",
+        "BEGIN:VEVENT",
+        "UID:" + protocoloAtual + "@fabiodmgsuporte",
+        "DTSTAMP:" + toICSDate(new Date()),
+        "DTSTART:" + toICSDate(inicio),
+        "DTEND:" + toICSDate(fim),
+        "SUMMARY:Suporte TI - " + CONFIG.marca + " (#" + protocoloAtual + ")",
+        "DESCRIPTION:Atendimento TI (" + obterTextoAgendamentoCompleto() + ") - WhatsApp: +55 21 99504-2184",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join(nl);
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Agendamento-Suporte-TI-" + protocoloAtual + ".ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("📅 Evento salvo! Abra o arquivo para adicionar à sua agenda.");
+    });
+
+    // ==========================================
+    // TEMA CLARO / ESCURO
+    // ==========================================
     const btnTheme = document.getElementById("btn-toggle-theme");
     function aplicarTema(escuro) {
       if (escuro) {
@@ -1734,6 +2323,7 @@
           data: new Date().toLocaleString("pt-BR"),
           categoria: dados.categoria,
           urgencia: urgenciaSelecionada,
+          agendamento: obterTextoAgendamentoCompleto(),
           descricao: dados.desc
         });
         localStorage.setItem("ti_historico_chamados", JSON.stringify(filtrado.slice(0, 10)));
@@ -1756,6 +2346,7 @@
               '<span style="color:var(--muted); font-size:0.75rem;">' + item.data + '</span>' +
             '</div>' +
             '<div style="font-size:0.82rem; font-weight:600;">' + item.categoria + '</div>' +
+            '<div style="font-size:0.76rem; color:var(--primary); margin-top:2px;">📅 ' + (item.agendamento || "Seg–Sex após 18:00 a combinar") + '</div>' +
             '<div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">Urgência: ' + item.urgencia + ' • ' + item.descricao + '</div>';
           container.appendChild(div);
         });
@@ -1770,6 +2361,7 @@
       const extraAnyDesk = anydeskIDAtual ? (nl + b + "ID AnyDesk:" + b + " " + anydeskIDAtual) : "";
       const avisoFoto = temFotoAnexada ? (nl + b + "Anexo:" + b + " [Vou enviar o print/foto da tela em seguida]") : "";
       const notas = historicoMensagens.length ? (nl + b + "Observações:" + b + " " + historicoMensagens.join(" | ")) : "";
+      const agendamento = obterTextoAgendamentoCompleto();
 
       return "Olá! Solicito atendimento técnico (" + CONFIG.marca + ")." + nl +
         b + "Protocolo:" + b + " #" + protocoloAtual + nl +
@@ -1777,6 +2369,7 @@
         b + "Celular:" + b + " " + d.celular + nl +
         b + "E-mail:" + b + " " + d.email + nl +
         b + "Urgência:" + b + " " + urgenciaSelecionada + nl +
+        b + "Agendamento / Disponibilidade:" + b + " " + agendamento + " (Tempo de resposta: até 2h)" + nl +
         b + "Tipo:" + b + " " + d.categoria + nl +
         b + "Descrição:" + b + " " + d.desc + extraAnyDesk + avisoFoto + notas + nl +
         b + "Pagamento:" + b + " " + formaPagamentoSelecionada + " (" + CONFIG.taxaRemota + " antecipado após aprovação do acesso remoto; devolução imediata se não resolvido)" + nl +
@@ -1827,13 +2420,14 @@
       adicionarBalaoChat(
         "📋 Chamado #" + protocoloAtual + " [" + urgenciaSelecionada + "]\n" +
         "Solicitante: " + d.nome + "\n" +
+        "Agendamento: " + obterTextoAgendamentoCompleto() + "\n" +
         "Tipo: " + d.categoria + "\n" +
         "Problema: " + d.desc,
         "user"
       );
       switchTab("chat");
       setTimeout(function () {
-        adicionarBalaoChat("Chamado #" + protocoloAtual + " registrado! Adicione mais detalhes abaixo ou toque em 'Encaminhar WhatsApp' acima.", "tech");
+        adicionarBalaoChat("Chamado #" + protocoloAtual + " registrado! Tempo de resposta de até 2 horas. Adicione mais detalhes abaixo ou toque em 'Encaminhar WhatsApp' acima.", "tech");
       }, 350);
     }
 
@@ -1925,6 +2519,7 @@
         "*Protocolo:* #" + protocoloAtual + nl +
         "*Cliente:* " + d.nome + nl +
         "*Celular:* " + d.celular + nl +
+        "*Agendamento:* " + obterTextoAgendamentoCompleto() + nl +
         "*ID AnyDesk:* " + anydeskIDAtual + nl +
         "*Forma de Pagamento:* " + formaPagamentoSelecionada + nl +
         "*Ciência Taxa:* R$ 50,00 antecipado mediante aprovação do acesso remoto e conclusão com sucesso (devolução imediata caso não realizado).";
@@ -1939,6 +2534,7 @@
       const corpo = "Protocolo: #" + protocoloAtual + nl +
         "Solicitante: " + d.nome + nl +
         "Celular: " + d.celular + nl +
+        "Agendamento: " + obterTextoAgendamentoCompleto() + nl +
         "ID AnyDesk: " + anydeskIDAtual + nl +
         "Forma de Pagamento: " + formaPagamentoSelecionada + nl +
         "Ciência Taxa: R$ 50,00 antecipado mediante aprovação do acesso remoto e conclusão com sucesso (devolução imediata caso não realizado).";
@@ -1961,25 +2557,47 @@
       const mensagem = "Olá! Preciso de suporte no iPhone/iPad (iOS) via compartilhamento de tela." + nl +
         "*Protocolo:* #" + protocoloAtual + nl +
         "*Cliente:* " + d.nome + nl +
-        "*Celular:* " + d.celular;
+        "*Celular:* " + d.celular + nl +
+        "*Agendamento:* " + obterTextoAgendamentoCompleto();
       window.location.href = "https://wa.me/" + CONFIG.whatsappNumero + "?text=" + encodeURIComponent(mensagem);
     });
 
-    // Opções de Pagamento
+    // Opções de Pagamento (PIX Celular ou PIX CPF)
     const pixDetailsBox = document.getElementById("pix-details-box");
+    const pixLabelTitle = document.getElementById("pix-label-title");
+    const pixKeyValue = document.getElementById("pix-key-value");
+    const btnCopyPix = document.getElementById("btn-copy-pix");
+
     document.querySelectorAll(".pay-method-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         formaPagamentoSelecionada = btn.getAttribute("data-pay");
+        const pixType = btn.getAttribute("data-pix-type");
+
         document.querySelectorAll(".pay-method-btn").forEach(function (b) {
           b.classList.remove("active");
         });
         btn.classList.add("active");
-        pixDetailsBox.classList.toggle("hidden", formaPagamentoSelecionada.indexOf("PIX") === -1);
+
+        if (pixType === "celular") {
+          pixDetailsBox.classList.remove("hidden");
+          pixLabelTitle.textContent = "Chave PIX (Celular / WhatsApp):";
+          pixKeyValue.textContent = CONFIG.chavePixCelular;
+          chavePixAtualParaCopiar = CONFIG.chavePixCelular;
+          btnCopyPix.textContent = "📋 Copiar Chave PIX (" + CONFIG.chavePixCelular + ")";
+        } else if (pixType === "cpf") {
+          pixDetailsBox.classList.remove("hidden");
+          pixLabelTitle.textContent = "Chave PIX (CPF):";
+          pixKeyValue.textContent = CONFIG.chavePixCpf;
+          chavePixAtualParaCopiar = CONFIG.chavePixCpfLimpa;
+          btnCopyPix.textContent = "📋 Copiar Chave PIX CPF (" + CONFIG.chavePixCpf + ")";
+        } else {
+          pixDetailsBox.classList.add("hidden");
+        }
       });
     });
 
-    document.getElementById("btn-copy-pix").addEventListener("click", function () {
-      copiarTexto(CONFIG.chavePix, "✅ Chave PIX (" + CONFIG.chavePix + ") copiada!");
+    btnCopyPix.addEventListener("click", function () {
+      copiarTexto(chavePixAtualParaCopiar, "✅ Chave PIX copiada!");
     });
 
     function validarTermosPagamento() {
@@ -2001,6 +2619,7 @@
         "*Protocolo:* #" + protocoloAtual + nl +
         "*Cliente:* " + d.nome + nl +
         "*Celular:* " + d.celular + extraAnyDesk + nl +
+        "*Agendamento:* " + obterTextoAgendamentoCompleto() + nl +
         "*Valor:* " + CONFIG.taxaRemota + nl +
         "*Forma de Pagamento Escolhida:* " + formaPagamentoSelecionada + nl +
         "*Termo Aceito:* Pagamento antecipado de R$ 50,00 mediante aceitação/aprovação do acesso remoto e conclusão com sucesso da demanda (com devolução imediata caso a demanda não seja realizada).";
@@ -2015,6 +2634,7 @@
       const corpo = "Protocolo: #" + protocoloAtual + nl +
         "Cliente: " + d.nome + nl +
         "Celular: " + d.celular + nl +
+        "Agendamento: " + obterTextoAgendamentoCompleto() + nl +
         "Valor: " + CONFIG.taxaRemota + nl +
         "Forma de Pagamento: " + formaPagamentoSelecionada + nl +
         "Termo Aceito: Pagamento antecipado de R$ 50,00 mediante aceitação/aprovação do acesso remoto e conclusão com sucesso da demanda (com devolução imediata caso a demanda não seja realizada).";
@@ -2066,6 +2686,7 @@
         "*Empresa:* " + CONFIG.marca + nl +
         "*Protocolo:* #" + protocoloAtual + nl +
         "*Cliente:* " + clienteNome + nl +
+        "*Agendamento:* " + obterTextoAgendamentoCompleto() + nl +
         "*Status:* " + status + nl +
         "*Serviço Executado:* " + solucao + linhaValor + nl +
         "*Data:* " + new Date().toLocaleString("pt-BR") + nl +
@@ -2078,6 +2699,8 @@
     configurarBarraInstalacao();
     atualizarLabelsProtocolo();
     carregarCadastroSalvo();
+    renderizarCalendario();
+    renderizarHorariosDoDia(dataAgendadaObj);
     renderizarHistoricoChamados();
     renderizarTelemetria();
     detectarDispositivoAutomatico();
