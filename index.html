@@ -188,7 +188,7 @@
       color: #b45309;
     }
 
-    /* Modal Visual de Instalação (iOS / WhatsApp / Fallback Android) */
+    /* Modal Visual de Instalação */
     .install-modal-overlay {
       position: fixed;
       inset: 0;
@@ -259,19 +259,19 @@
       margin-top: 6px;
     }
 
-    /* Navegação por Abas Alinhadas */
+    /* Navegação por Abas Alinhadas (5 Abas) */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       background: var(--card-bg);
       border-bottom: 1px solid var(--border);
     }
 
     .tab-btn {
-      padding: 13px 4px;
+      padding: 12px 2px;
       border: none;
       background: transparent;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
@@ -599,6 +599,128 @@
       cursor: pointer;
     }
 
+    /* Bloco de Política de Pagamento e Garantia */
+    .payment-policy-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(37, 99, 235, 0.08) 100%);
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .payment-price-tag {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+    }
+
+    .payment-price-tag span {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .payment-price-tag strong {
+      font-size: 1.35rem;
+      color: #4ade80;
+      font-weight: 800;
+    }
+
+    .policy-rules-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .policy-rules-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .pay-methods-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .pay-method-btn {
+      min-height: 48px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+    }
+
+    .pay-method-btn.active {
+      border-color: #16a34a;
+      background: rgba(22, 163, 74, 0.14);
+      color: #15803d;
+    }
+
+    body.dark-mode .pay-method-btn.active {
+      color: #4ade80;
+    }
+
+    .pay-method-btn small {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .pix-box {
+      background: var(--surface);
+      border: 1px dashed #16a34a;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pix-key-line {
+      font-family: monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: #0f172a;
+      color: #4ade80;
+      padding: 10px;
+      border-radius: 8px;
+      text-align: center;
+      word-break: break-all;
+    }
+
+    .mini-payment-notice {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
     /* Chat */
     .chat-box {
       flex: 1;
@@ -825,13 +947,13 @@
     </div>
   </header>
 
-  <!-- Barra de Instalação Rápida Sempre Visível (Android, iPhone e Navegador WhatsApp) -->
+  <!-- Barra de Instalação Rápida Sempre Visível -->
   <div id="pwa-install-banner" class="pwa-install-bar">
     <span id="pwa-install-banner-text" class="pwa-install-text">📲 Instale o App de Suporte na tela inicial do celular</span>
     <button type="button" id="btn-pwa-install">Instalar App</button>
   </div>
 
-  <!-- Modal Visual de Instrução de Instalação (para iOS, WhatsApp ou Fallback Android) -->
+  <!-- Modal Visual de Instrução de Instalação -->
   <div id="install-guide-modal" class="install-modal-overlay hidden">
     <div class="install-modal-card">
       <div class="install-modal-header">
@@ -846,9 +968,10 @@
 
   <nav class="tabs">
     <button type="button" class="tab-btn active" data-tab="chamado">1. Chamado</button>
-    <button type="button" class="tab-btn" data-tab="chat">2. Chat</button>
-    <button type="button" class="tab-btn" data-tab="remoto">3. Remoto</button>
-    <button type="button" class="tab-btn" data-tab="historico">4. Mais</button>
+    <button type="button" class="tab-btn" data-tab="remoto">2. Remoto</button>
+    <button type="button" class="tab-btn" data-tab="pagamento">3. Pagamento</button>
+    <button type="button" class="tab-btn" data-tab="chat">4. Chat</button>
+    <button type="button" class="tab-btn" data-tab="historico">5. Mais</button>
   </nav>
 
   <!-- TELA 1: ABERTURA DE CHAMADO -->
@@ -951,6 +1074,11 @@
         </div>
       </div>
 
+      <div class="mini-payment-notice">
+        💳 <strong>Taxa de Atendimento Remoto:</strong> Caso o acesso remoto seja aceito e aprovado por você, será cobrada uma taxa antecipada de <strong>R$ 50,00</strong> (sujeita à conclusão com sucesso da demanda; <strong>devolução imediata</strong> caso o problema não seja resolvido).
+        <br><button type="button" id="btn-link-ir-pagamento" style="margin-top:6px; background:none; border:none; color:var(--primary); font-weight:800; text-decoration:underline; cursor:pointer; font-size:0.78rem;">Ver opções de pagamento e termos completos →</button>
+      </div>
+
       <div class="actions-stack">
         <button type="button" class="btn btn-whatsapp" id="btn-send-whatsapp">Enviar Chamado via WhatsApp</button>
         <button type="button" class="btn btn-email" id="btn-send-email">Enviar Chamado via E-mail</button>
@@ -959,36 +1087,7 @@
     </div>
   </section>
 
-  <!-- TELA 2: CHAT & RESUMO DO CHAMADO -->
-  <section id="tab-chat" class="screen">
-    <div class="protocol-box">
-      <div class="protocol-info">
-        <small>Protocolo</small>
-        <strong id="chat-protocolo-label">#TI-2026-000</strong>
-      </div>
-      <div class="protocol-actions">
-        <button type="button" class="btn btn-whatsapp btn-sm" id="btn-chat-whatsapp">Encaminhar WhatsApp</button>
-      </div>
-    </div>
-
-    <div class="chat-box" id="chat-messages">
-      <div class="msg tech">
-        Olá! Adicione detalhes ou mensagens complementares abaixo e encaminhe todo o resumo ao técnico com um toque.
-      </div>
-    </div>
-
-    <div class="chat-input-row">
-      <input type="text" id="chat-input" placeholder="Adicionar observação..." />
-      <button type="button" class="btn btn-primary" id="btn-chat-add">Adicionar</button>
-    </div>
-
-    <div class="row-2-cols">
-      <button type="button" class="btn btn-anydesk" id="btn-goto-remoto">Acesso Remoto</button>
-      <button type="button" class="btn btn-outline" id="btn-chat-copy">Copiar Relatório</button>
-    </div>
-  </section>
-
-  <!-- TELA 3: ACESSO REMOTO INTELIGENTE -->
+  <!-- TELA 2: ACESSO REMOTO INTELIGENTE -->
   <section id="tab-remoto" class="screen">
     <div class="card">
       <span class="detected-badge" id="device-detected-label">Detectando dispositivo...</span>
@@ -1015,13 +1114,18 @@
         <input type="tel" id="custom-anydesk-id" maxlength="15" placeholder="Ex: 482 910 374" />
       </div>
 
+      <div class="mini-payment-notice">
+        🛡️ <strong>Garantia de Pagamento (R$ 50,00):</strong> A taxa antecipada de <strong>R$ 50,00</strong> só se aplica mediante sua aprovação do acesso remoto e conclusão com sucesso da solicitação. Caso a demanda não seja realizada, a <strong>devolução é imediata</strong>.
+      </div>
+
       <div class="lgpd-box">
         <input type="checkbox" id="lgpd-consent" />
-        <label for="lgpd-consent">Autorizo o técnico responsável (<strong>FABIODMG $UPORT&amp;</strong>) a realizar acesso remoto temporário neste dispositivo exclusivamente para diagnóstico e suporte técnico.</label>
+        <label for="lgpd-consent">Autorizo o técnico responsável (<strong>FABIODMG $UPORT&amp;</strong>) a realizar acesso remoto temporário neste dispositivo e declaro ciência da taxa antecipada de <strong>R$ 50,00</strong> (com devolução imediata caso a demanda não seja concluída com sucesso).</label>
       </div>
 
       <div class="actions-stack">
         <button type="button" class="btn btn-whatsapp" id="btn-anydesk-whatsapp">Enviar ID AnyDesk no WhatsApp</button>
+        <button type="button" class="btn btn-primary" id="btn-remoto-ir-pagamento">Ir para Opções de Pagamento (R$ 50,00)</button>
         <button type="button" class="btn btn-email" id="btn-anydesk-email">Enviar ID AnyDesk por E-mail</button>
         <button type="button" class="btn btn-outline" id="btn-open-anydesk">Abrir Aplicativo AnyDesk</button>
       </div>
@@ -1063,7 +1167,104 @@
     </div>
   </section>
 
-  <!-- TELA 4: HISTÓRICO, CONTATO VCARD, TELEMETRIA E MODO TÉCNICO -->
+  <!-- TELA 3: PAGAMENTO & POLÍTICA DE GARANTIA -->
+  <section id="tab-pagamento" class="screen">
+    <div class="payment-policy-card">
+      <div class="card-header-text">
+        <h2>💳 Pagamento &amp; Garantia de Atendimento</h2>
+        <p>Transparência total antes de iniciar a sessão de suporte remoto:</p>
+      </div>
+
+      <div class="payment-price-tag">
+        <span>Taxa Antecipada de Suporte Remoto</span>
+        <strong>R$ 50,00</strong>
+      </div>
+
+      <ul class="policy-rules-list">
+        <li>
+          ✅ <strong>Condição de Cobrança:</strong> Será cobrada uma taxa antecipada de pagamento no valor de <strong>R$ 50,00</strong> somente após o acesso remoto ser <strong>aceito e aprovado por você (usuário)</strong>, vinculada à realização da demanda com sucesso.
+        </li>
+        <li>
+          🔄 <strong>Reembolso Garantido e Imediato:</strong> Caso a demanda solicitada por você <strong>não seja realizada com sucesso</strong>, a <strong>devolução integral do pagamento (R$ 50,00) será imediata</strong>, sem burocracia.
+        </li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-header-text">
+        <h2>Escolha a Forma de Pagamento</h2>
+        <p>Selecione como deseja efetuar o pagamento antecipado de <strong>R$ 50,00</strong>:</p>
+      </div>
+
+      <div class="pay-methods-grid">
+        <button type="button" class="pay-method-btn active" data-pay="PIX (Aprovação Imediata)">
+          ⚡ PIX Instantâneo
+          <small>Liberação na hora</small>
+        </button>
+        <button type="button" class="pay-method-btn" data-pay="Cartão de Crédito (Link de Pagamento)">
+          💳 Cartão de Crédito
+          <small>Solicitar link seguro</small>
+        </button>
+        <button type="button" class="pay-method-btn" data-pay="Cartão de Débito (Link / Maquininha)">
+          🏧 Cartão de Débito
+          <small>Solicitar link seguro</small>
+        </button>
+        <button type="button" class="pay-method-btn" data-pay="Transferência Bancária (TED / DOC)">
+          🏦 Transferência
+          <small>Dados bancários no WhatsApp</small>
+        </button>
+      </div>
+
+      <!-- Bloco PIX Direto -->
+      <div id="pix-details-box" class="pix-box">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--text);">Chave PIX (Celular / WhatsApp):</div>
+        <div class="pix-key-line" id="pix-key-value">21995042184</div>
+        <div style="font-size:0.75rem; color:var(--muted); text-align:center;">Favorecido: <strong>Fábio de Magalhães Gonçalves (FABIODMG $UPORT&)</strong> • Valor: <strong>R$ 50,00</strong></div>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-copy-pix">📋 Copiar Chave PIX (21995042184)</button>
+      </div>
+
+      <div class="lgpd-box" style="background: rgba(22, 163, 74, 0.08); border-color: rgba(22, 163, 74, 0.35);">
+        <input type="checkbox" id="payment-terms-consent" style="accent-color: #16a34a;" />
+        <label for="payment-terms-consent">Concordo com o pagamento antecipado de <strong>R$ 50,00</strong> mediante aceitação/aprovação do acesso remoto e conclusão com sucesso da demanda, ciente de que, caso a demanda não seja realizada, terei <strong>devolução imediata</strong> do valor pago.</label>
+      </div>
+
+      <div class="actions-stack">
+        <button type="button" class="btn btn-whatsapp" id="btn-confirm-payment-whatsapp">Confirmar Opção e Enviar Comprovante no WhatsApp</button>
+        <button type="button" class="btn btn-email" id="btn-confirm-payment-email">Confirmar Opção de Pagamento por E-mail</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 4: CHAT & RESUMO DO CHAMADO -->
+  <section id="tab-chat" class="screen">
+    <div class="protocol-box">
+      <div class="protocol-info">
+        <small>Protocolo</small>
+        <strong id="chat-protocolo-label">#TI-2026-000</strong>
+      </div>
+      <div class="protocol-actions">
+        <button type="button" class="btn btn-whatsapp btn-sm" id="btn-chat-whatsapp">Encaminhar WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="chat-box" id="chat-messages">
+      <div class="msg tech">
+        Olá! Adicione detalhes ou mensagens complementares abaixo e encaminhe todo o resumo ao técnico com um toque.
+      </div>
+    </div>
+
+    <div class="chat-input-row">
+      <input type="text" id="chat-input" placeholder="Adicionar observação..." />
+      <button type="button" class="btn btn-primary" id="btn-chat-add">Adicionar</button>
+    </div>
+
+    <div class="row-2-cols">
+      <button type="button" class="btn btn-anydesk" id="btn-goto-remoto">Acesso Remoto</button>
+      <button type="button" class="btn btn-outline" id="btn-chat-copy">Copiar Relatório</button>
+    </div>
+  </section>
+
+  <!-- TELA 5: HISTÓRICO, CONTATO VCARD, TELEMETRIA E MODO TÉCNICO -->
   <section id="tab-historico" class="screen">
     <div class="card">
       <div class="card-header-text">
@@ -1120,13 +1321,13 @@
             <label for="os-status">Status Final</label>
             <select id="os-status">
               <option value="Concluído">Concluído</option>
+              <option value="Não Realizado (Devolução Imediata Efetuada)">Não Realizado (Devolução Imediata)</option>
               <option value="Aguardando Peça / Retorno">Aguardando Retorno</option>
-              <option value="Em Monitoramento">Em Monitoramento</option>
             </select>
           </div>
           <div class="form-group">
             <label for="os-valor">Valor / Investimento (Opcional)</label>
-            <input type="text" id="os-valor" placeholder="Ex: R$ 120,00 ou Garantia" />
+            <input type="text" id="os-valor" value="R$ 50,00" placeholder="Ex: R$ 50,00" />
           </div>
         </div>
         <button type="button" class="btn btn-whatsapp" id="btn-send-os">Enviar Comprovante OS no WhatsApp</button>
@@ -1138,7 +1339,7 @@
 <div id="toast" class="toast">Ação concluída!</div>
 
 <script>
-  // Registro do Service Worker físico real (sw.js) para Android / Chrome / Edge
+  // Registro do Service Worker físico real (sw.js)
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("./sw.js").catch(function () {});
@@ -1149,18 +1350,21 @@
     const CONFIG = {
       marca: "FABIODMG $UPORT&",
       whatsappNumero: "5521995042184",
-      emailSuporte: "fabio.goncalves@outlook.com"
+      emailSuporte: "fabio.goncalves@outlook.com",
+      chavePix: "21995042184",
+      taxaRemota: "R$ 50,00"
     };
 
     let protocoloAtual = "TI-2026-" + Math.floor(100 + Math.random() * 900);
     let urgenciaSelecionada = "Normal";
     let anydeskIDAtual = "";
     let dispositivoSelecionado = "pc";
+    let formaPagamentoSelecionada = "PIX (Aprovação Imediata)";
     let historicoMensagens = [];
     let temFotoAnexada = false;
     let deferredPrompt = null;
 
-    // Detecção de Ambiente (Android, iOS, Navegador Interno do WhatsApp/Instagram/Facebook, Standalone)
+    // Detecção de Ambiente
     const ua = navigator.userAgent || navigator.vendor || window.opera;
     const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
     const isAndroid = /android/i.test(ua);
@@ -1175,14 +1379,11 @@
     const installModalTitle = document.getElementById("install-modal-title");
     const installModalBody = document.getElementById("install-modal-body");
 
-    // Configura a barra sempre visível de acordo com o dispositivo/navegador
     function configurarBarraInstalacao() {
       if (isStandalone) {
-        // Já está rodando como App instalado na tela inicial
         installBanner.classList.add("hidden");
         return;
       }
-
       installBanner.classList.remove("hidden");
 
       if (isInAppBrowser) {
@@ -1239,7 +1440,6 @@
       installModal.classList.remove("hidden");
     }
 
-    // Captura evento nativo de instalação PWA no Android / Chrome / Edge
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
       deferredPrompt = e;
@@ -1257,7 +1457,6 @@
         deferredPrompt = null;
         return;
       }
-      // Para iOS, navegador interno do WhatsApp ou quando o Chrome ainda não disparou o prompt nativo
       abrirModalInstrucaoInstalacao();
     }
 
@@ -1270,16 +1469,7 @@
       installModal.classList.add("hidden");
     });
     document.getElementById("btn-copy-app-url").addEventListener("click", function () {
-      const urlAtual = window.location.href;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(urlAtual).then(function () {
-          showToast("🔗 Link do app copiado!");
-        }).catch(function () {
-          copiarFallback(urlAtual);
-        });
-      } else {
-        copiarFallback(urlAtual);
-      }
+      copiarTexto(window.location.href, "🔗 Link do app copiado!");
     });
 
     function showToast(texto) {
@@ -1290,6 +1480,28 @@
       window._toastTimer = setTimeout(function () {
         toast.classList.remove("show");
       }, 3200);
+    }
+
+    function copiarTexto(texto, msgSucesso) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(function () {
+          showToast(msgSucesso);
+        }).catch(function () {
+          copiarFallback(texto, msgSucesso);
+        });
+      } else {
+        copiarFallback(texto, msgSucesso);
+      }
+    }
+
+    function copiarFallback(texto, msgSucesso) {
+      const ta = document.createElement("textarea");
+      ta.value = texto;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(msgSucesso || "📋 Copiado!");
     }
 
     // Navegação entre abas
@@ -1309,6 +1521,14 @@
       btn.addEventListener("click", function () {
         switchTab(btn.getAttribute("data-tab"));
       });
+    });
+
+    document.getElementById("btn-link-ir-pagamento").addEventListener("click", function () {
+      switchTab("pagamento");
+    });
+
+    document.getElementById("btn-remoto-ir-pagamento").addEventListener("click", function () {
+      switchTab("pagamento");
     });
 
     // Tema Claro / Escuro
@@ -1559,6 +1779,7 @@
         b + "Urgência:" + b + " " + urgenciaSelecionada + nl +
         b + "Tipo:" + b + " " + d.categoria + nl +
         b + "Descrição:" + b + " " + d.desc + extraAnyDesk + avisoFoto + notas + nl +
+        b + "Pagamento:" + b + " " + formaPagamentoSelecionada + " (" + CONFIG.taxaRemota + " antecipado após aprovação do acesso remoto; devolução imediata se não resolvido)" + nl +
         "--------------------------" + nl +
         "_" + t.resumoLinha + "_";
     }
@@ -1586,26 +1807,7 @@
       if (!validarCamposObrigatorios()) return;
       const d = obterDadosChamado();
       salvarChamadoNoHistorico(d);
-      const texto = montarTextoRelatorio(false);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(texto).then(function () {
-          showToast("📋 Relatório completo copiado!");
-        }).catch(function () {
-          copiarFallback(texto);
-        });
-      } else {
-        copiarFallback(texto);
-      }
-    }
-
-    function copiarFallback(texto) {
-      const ta = document.createElement("textarea");
-      ta.value = texto;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast("📋 Copiado para a área de transferência!");
+      copiarTexto(montarTextoRelatorio(false), "📋 Relatório completo copiado!");
     }
 
     function adicionarBalaoChat(texto, autor) {
@@ -1707,7 +1909,7 @@
         return false;
       }
       if (!document.getElementById("lgpd-consent").checked) {
-        showToast("⚠️ Marque a caixa de autorização de acesso remoto.");
+        showToast("⚠️ Marque a caixa de autorização de acesso remoto e ciência da taxa.");
         document.getElementById("lgpd-consent").focus();
         return false;
       }
@@ -1724,7 +1926,8 @@
         "*Cliente:* " + d.nome + nl +
         "*Celular:* " + d.celular + nl +
         "*ID AnyDesk:* " + anydeskIDAtual + nl +
-        "*Autorização LGPD:* Confirmada pelo cliente";
+        "*Forma de Pagamento:* " + formaPagamentoSelecionada + nl +
+        "*Ciência Taxa:* R$ 50,00 antecipado mediante aprovação do acesso remoto e conclusão com sucesso (devolução imediata caso não realizado).";
       window.location.href = "https://wa.me/" + CONFIG.whatsappNumero + "?text=" + encodeURIComponent(mensagem);
     });
 
@@ -1733,7 +1936,12 @@
       const d = obterDadosChamado();
       const nl = "\n";
       const assunto = "[Acesso Remoto AnyDesk] #" + protocoloAtual + " - " + d.nome;
-      const corpo = "Protocolo: #" + protocoloAtual + nl + "Solicitante: " + d.nome + nl + "Celular: " + d.celular + nl + "ID AnyDesk: " + anydeskIDAtual + nl + "Autorização LGPD: Confirmada pelo cliente";
+      const corpo = "Protocolo: #" + protocoloAtual + nl +
+        "Solicitante: " + d.nome + nl +
+        "Celular: " + d.celular + nl +
+        "ID AnyDesk: " + anydeskIDAtual + nl +
+        "Forma de Pagamento: " + formaPagamentoSelecionada + nl +
+        "Ciência Taxa: R$ 50,00 antecipado mediante aprovação do acesso remoto e conclusão com sucesso (devolução imediata caso não realizado).";
       window.location.href = "mailto:" + CONFIG.emailSuporte + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
     });
 
@@ -1755,6 +1963,62 @@
         "*Cliente:* " + d.nome + nl +
         "*Celular:* " + d.celular;
       window.location.href = "https://wa.me/" + CONFIG.whatsappNumero + "?text=" + encodeURIComponent(mensagem);
+    });
+
+    // Opções de Pagamento
+    const pixDetailsBox = document.getElementById("pix-details-box");
+    document.querySelectorAll(".pay-method-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        formaPagamentoSelecionada = btn.getAttribute("data-pay");
+        document.querySelectorAll(".pay-method-btn").forEach(function (b) {
+          b.classList.remove("active");
+        });
+        btn.classList.add("active");
+        pixDetailsBox.classList.toggle("hidden", formaPagamentoSelecionada.indexOf("PIX") === -1);
+      });
+    });
+
+    document.getElementById("btn-copy-pix").addEventListener("click", function () {
+      copiarTexto(CONFIG.chavePix, "✅ Chave PIX (" + CONFIG.chavePix + ") copiada!");
+    });
+
+    function validarTermosPagamento() {
+      if (!validarCamposObrigatorios()) return false;
+      if (!document.getElementById("payment-terms-consent").checked) {
+        showToast("⚠️ Marque a caixa de concordância com a taxa antecipada de R$ 50,00.");
+        document.getElementById("payment-terms-consent").focus();
+        return false;
+      }
+      return true;
+    }
+
+    document.getElementById("btn-confirm-payment-whatsapp").addEventListener("click", function () {
+      if (!validarTermosPagamento()) return;
+      const d = obterDadosChamado();
+      const nl = "\n";
+      const extraAnyDesk = anydeskIDAtual ? (nl + "*ID AnyDesk:* " + anydeskIDAtual) : "";
+      const mensagem = "Olá! Confirmo a opção de pagamento antecipado para atendimento remoto (" + CONFIG.marca + ")." + nl +
+        "*Protocolo:* #" + protocoloAtual + nl +
+        "*Cliente:* " + d.nome + nl +
+        "*Celular:* " + d.celular + extraAnyDesk + nl +
+        "*Valor:* " + CONFIG.taxaRemota + nl +
+        "*Forma de Pagamento Escolhida:* " + formaPagamentoSelecionada + nl +
+        "*Termo Aceito:* Pagamento antecipado de R$ 50,00 mediante aceitação/aprovação do acesso remoto e conclusão com sucesso da demanda (com devolução imediata caso a demanda não seja realizada).";
+      window.location.href = "https://wa.me/" + CONFIG.whatsappNumero + "?text=" + encodeURIComponent(mensagem);
+    });
+
+    document.getElementById("btn-confirm-payment-email").addEventListener("click", function () {
+      if (!validarTermosPagamento()) return;
+      const d = obterDadosChamado();
+      const nl = "\n";
+      const assunto = "[Pagamento Suporte Remoto R$ 50,00] #" + protocoloAtual + " - " + d.nome;
+      const corpo = "Protocolo: #" + protocoloAtual + nl +
+        "Cliente: " + d.nome + nl +
+        "Celular: " + d.celular + nl +
+        "Valor: " + CONFIG.taxaRemota + nl +
+        "Forma de Pagamento: " + formaPagamentoSelecionada + nl +
+        "Termo Aceito: Pagamento antecipado de R$ 50,00 mediante aceitação/aprovação do acesso remoto e conclusão com sucesso da demanda (com devolução imediata caso a demanda não seja realizada).";
+      window.location.href = "mailto:" + CONFIG.emailSuporte + "?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
     });
 
     // Cartão Contato vCard
