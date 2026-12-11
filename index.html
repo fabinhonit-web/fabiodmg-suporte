@@ -12,6 +12,7 @@
         :root {
             --bg-primary: #0f172a;
             --bg-secondary: #1e293b;
+            --bg-tertiary: #020617;
             --accent: #38bdf8;
             --accent-hover: #0284c7;
             --success: #22c55e;
@@ -31,11 +32,11 @@
             background-color: var(--bg-primary);
             color: var(--text-main);
             line-height: 1.6;
-            padding-bottom: 2rem;
+            padding-bottom: 5rem;
         }
         header {
             background: linear-gradient(135deg, #020617 0%, #1e293b 100%);
-            padding: 1.5rem 1rem;
+            padding: 1.25rem 1rem;
             text-align: center;
             border-bottom: 1px solid var(--border);
             position: sticky;
@@ -43,36 +44,90 @@
             z-index: 100;
         }
         header h1 {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             letter-spacing: 1px;
             color: var(--accent);
             font-weight: 800;
         }
         header p {
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             color: var(--text-muted);
-            margin-top: 0.25rem;
+            margin-top: 0.2rem;
+        }
+        /* Barra de Navegação com 6 Abas */
+        .tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.4rem;
+            background-color: var(--bg-tertiary);
+            padding: 0.6rem;
+            border-bottom: 1px solid var(--border);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+        @media (min-width: 600px) {
+            .tabs-nav {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+        .tab-btn {
+            background-color: var(--bg-secondary);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.55rem 0.35rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.2rem;
+            transition: all 0.2s ease;
+        }
+        .tab-btn span.icon {
+            font-size: 1.1rem;
+        }
+        .tab-btn.active {
+            background-color: var(--accent);
+            color: #0f172a;
+            border-color: var(--accent);
+            font-weight: 700;
         }
         .container {
-            max-width: 600px;
+            max-width: 650px;
             margin: 0 auto;
-            padding: 1.25rem;
+            padding: 1.1rem;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .card {
             background-color: var(--bg-secondary);
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 1.25rem;
-            margin-bottom: 1.25rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
         }
         .card h2 {
             font-size: 1.1rem;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.85rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
             color: var(--text-main);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
         }
         .quick-actions {
             display: grid;
@@ -87,7 +142,7 @@
             padding: 0.85rem 1rem;
             border-radius: 8px;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             text-decoration: none;
             border: none;
             cursor: pointer;
@@ -102,6 +157,7 @@
             background-color: var(--danger);
             color: #fff;
             grid-column: span 2;
+            font-size: 1rem;
         }
         .btn-whatsapp {
             background-color: var(--success);
@@ -110,38 +166,6 @@
         .btn-email {
             background-color: var(--accent);
             color: #0f172a;
-        }
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0.75rem;
-        }
-        .form-group {
-            margin-bottom: 1rem;
-        }
-        label {
-            display: block;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 0.35rem;
-        }
-        input, select, textarea {
-            width: 100%;
-            padding: 0.75rem;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background-color: var(--bg-primary);
-            color: var(--text-main);
-            font-size: 0.95rem;
-        }
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: var(--accent);
-        }
-        input[type="date"]::-webkit-calendar-picker-indicator,
-        input[type="time"]::-webkit-calendar-picker-indicator {
-            filter: invert(1);
-            cursor: pointer;
         }
         .btn-submit {
             background-color: var(--accent);
@@ -155,44 +179,112 @@
             font-weight: 700;
             margin-top: 0.5rem;
         }
-        .schedule-info {
-            font-size: 0.85rem;
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+        .form-group {
+            margin-bottom: 0.9rem;
+        }
+        label {
+            display: block;
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.72rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-size: 0.93rem;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+        .info-box {
+            font-size: 0.84rem;
             color: var(--text-muted);
             background-color: rgba(56, 189, 248, 0.08);
             border-left: 3px solid var(--accent);
-            padding: 0.65rem 0.85rem;
+            padding: 0.7rem 0.85rem;
             border-radius: 6px;
             margin-bottom: 1rem;
         }
-        .services-list {
+        .service-item {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.85rem;
+            margin-bottom: 0.65rem;
+        }
+        .service-item h3 {
+            font-size: 0.95rem;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+        .service-item p {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+        }
+        .step-list {
             list-style: none;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 0.5rem;
+            counter-reset: step-counter;
+        }
+        .step-list li {
+            counter-increment: step-counter;
+            margin-bottom: 0.75rem;
+            padding-left: 2rem;
+            position: relative;
             font-size: 0.9rem;
             color: var(--text-muted);
         }
-        .services-list li::before {
-            content: "✓ ";
-            color: var(--accent);
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1.4rem;
+            height: 1.4rem;
+            background-color: var(--accent);
+            color: #0f172a;
             font-weight: bold;
+            font-size: 0.8rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .status-msg {
             display: none;
             padding: 0.75rem;
             border-radius: 8px;
             margin-top: 1rem;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             text-align: center;
             background-color: rgba(34, 197, 94, 0.15);
             border: 1px solid var(--success);
             color: #86efac;
         }
+        .contact-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
         footer {
             text-align: center;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
-            margin-top: 1.5rem;
+            margin-top: 1rem;
+            padding: 0 1rem;
         }
     </style>
 </head>
@@ -203,122 +295,247 @@
     <p>Suporte Técnico Especializado • Remoto &amp; Presencial</p>
 </header>
 
-<div class="container">
-    <!-- Acesso Rápido -->
-    <div class="card">
-        <h2>⚡ Atendimento Imediato</h2>
-        <div class="quick-actions">
-            <a href="anydesk:" onclick="iniciarAnyDesk(event)" class="btn btn-anydesk">
-                🖥️ Iniciar Sessão Remota (AnyDesk)
-            </a>
-            <a href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20preciso%20de%20suporte%20t%C3%A9cnico!" target="_blank" class="btn btn-whatsapp">
-                💬 WhatsApp
-            </a>
-            <a href="mailto:fabio.goncalves@outlook.com?subject=Solicita%C3%A7%C3%A3o%20de%20Suporte" class="btn btn-email">
-                ✉️ E-mail
-            </a>
-        </div>
-    </div>
+<!-- Navegação de 6 Abas -->
+<nav class="tabs-nav" aria-label="Menu Principal">
+    <button class="tab-btn active" onclick="abrirAba('aba-inicio', this)">
+        <span class="icon">🏠</span>
+        <span>Início</span>
+    </button>
+    <button class="tab-btn" onclick="abrirAba('aba-chamado', this)">
+        <span class="icon">📋</span>
+        <span>Chamado</span>
+    </button>
+    <button class="tab-btn" onclick="abrirAba('aba-agenda', this)">
+        <span class="icon">📅</span>
+        <span>Agenda</span>
+    </button>
+    <button class="tab-btn" onclick="abrirAba('aba-remoto', this)">
+        <span class="icon">🖥️</span>
+        <span>Remoto</span>
+    </button>
+    <button class="tab-btn" onclick="abrirAba('aba-servicos', this)">
+        <span class="icon">🛠️</span>
+        <span>Serviços</span>
+    </button>
+    <button class="tab-btn" onclick="abrirAba('aba-contato', this)">
+        <span class="icon">📞</span>
+        <span>Contato</span>
+    </button>
+</nav>
 
-    <!-- Agendamento de Atendimento -->
-    <div class="card">
-        <h2>📅 Agenda de Atendimento</h2>
-        <div class="schedule-info">
-            <strong>Horários disponíveis:</strong><br>
-            • Segunda a Sexta: 18h30 às 22h00 (Remoto/Presencial)<br>
-            • Sábados e Domingos: 09h00 às 18h00
-        </div>
-        <form id="agendaForm" onsubmit="agendarAtendimento(event)">
-            <div class="form-group">
-                <label for="agendaNome">Seu Nome / Empresa</label>
-                <input type="text" id="agendaNome" required placeholder="Ex: Maria Souza">
+<div class="container">
+
+    <!-- ABA 1: INÍCIO -->
+    <section id="aba-inicio" class="tab-content active">
+        <div class="card">
+            <h2>⚡ Atendimento Rápido</h2>
+            <div class="info-box">
+                Bem-vindo ao portal oficial da <strong>FABIODMG $UPORT&amp;</strong>. Escolha abaixo uma ação imediata ou navegue pelas abas acima.
             </div>
-            <div class="form-row">
+            <div class="quick-actions">
+                <a href="anydesk:" onclick="iniciarAnyDesk(event)" class="btn btn-anydesk">
+                    🖥️ Conectar via AnyDesk
+                </a>
+                <a href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20preciso%20de%20suporte%20t%C3%A9cnico!" target="_blank" class="btn btn-whatsapp">
+                    💬 WhatsApp
+                </a>
+                <a href="mailto:fabio.goncalves@outlook.com?subject=Solicita%C3%A7%C3%A3o%20de%20Suporte" class="btn btn-email">
+                    ✉️ E-mail
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🚀 Atalhos do Portal</h2>
+            <div class="quick-actions">
+                <button class="btn btn-submit" onclick="irParaAba('aba-chamado', 1)">📋 Abrir Chamado</button>
+                <button class="btn btn-agenda" onclick="irParaAba('aba-agenda', 2)">📅 Agendar Horário</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABA 2: CHAMADO -->
+    <section id="aba-chamado" class="tab-content">
+        <div class="card">
+            <h2>📋 Abrir Novo Chamado</h2>
+            <form id="ticketForm" onsubmit="enviarChamado(event)">
                 <div class="form-group">
-                    <label for="agendaData">Data Desejada</label>
-                    <input type="date" id="agendaData" required>
+                    <label for="nome">Seu Nome / Empresa</label>
+                    <input type="text" id="nome" required placeholder="Ex: João Silva">
                 </div>
                 <div class="form-group">
-                    <label for="agendaHora">Horário</label>
-                    <select id="agendaHora" required>
-                        <option value="09:00">09:00 (Fim de semana)</option>
-                        <option value="10:30">10:30 (Fim de semana)</option>
-                        <option value="14:00">14:00 (Fim de semana)</option>
-                        <option value="16:00">16:00 (Fim de semana)</option>
-                        <option value="18:30" selected>18:30</option>
-                        <option value="19:30">19:30</option>
-                        <option value="20:30">20:30</option>
-                        <option value="21:00">21:00</option>
+                    <label for="contato">WhatsApp para Retorno</label>
+                    <input type="tel" id="contato" required placeholder="(21) 99504-2184">
+                </div>
+                <div class="form-group">
+                    <label for="servico">Tipo de Atendimento</label>
+                    <select id="servico">
+                        <option value="Suporte Remoto (AnyDesk)">Suporte Remoto (AnyDesk)</option>
+                        <option value="Formatação / Imagem Windows Otimizada">Formatação / Imagem Windows Otimizada</option>
+                        <option value="Manutenção Preventiva / Limpeza">Manutenção Preventiva / Limpeza</option>
+                        <option value="Redes / Wi-Fi / Impressoras">Redes / Wi-Fi / Impressoras</option>
+                        <option value="Outros Serviços de TI">Outros Serviços de TI</option>
                     </select>
                 </div>
-            </div>
-            <div class="form-group">
-                <label for="agendaModalidade">Modalidade &amp; Serviço</label>
-                <select id="agendaModalidade">
-                    <option value="Atendimento Remoto (AnyDesk)">Atendimento Remoto (AnyDesk)</option>
-                    <option value="Visita Técnica Presencial (São Gonçalo / Niterói)">Visita Técnica Presencial (São Gonçalo / Niterói)</option>
-                    <option value="Formatação / Imagem Windows Otimizada">Formatação / Imagem Windows Otimizada</option>
-                    <option value="Manutenção Preventiva / Limpeza">Manutenção Preventiva / Limpeza</option>
-                </select>
-            </div>
-            <button type="submit" class="btn btn-agenda">📆 Solicitar Agendamento</button>
-            <div id="agendaStatusMsg" class="status-msg"></div>
-        </form>
-    </div>
+                <div class="form-group">
+                    <label for="anydeskId">ID do AnyDesk (Opcional)</label>
+                    <input type="text" id="anydeskId" placeholder="Ex: 123 456 789">
+                </div>
+                <div class="form-group">
+                    <label for="descricao">Descrição do Problema</label>
+                    <textarea id="descricao" rows="3" required placeholder="Descreva brevemente o que está acontecendo..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-submit">Enviar Solicitação via WhatsApp</button>
+                <div id="statusMsg" class="status-msg"></div>
+            </form>
+        </div>
+    </section>
 
-    <!-- Abertura de Chamado -->
-    <div class="card">
-        <h2>📋 Abrir Novo Chamado</h2>
-        <form id="ticketForm" onsubmit="enviarChamado(event)">
-            <div class="form-group">
-                <label for="nome">Seu Nome / Empresa</label>
-                <input type="text" id="nome" required placeholder="Ex: João Silva">
+    <!-- ABA 3: AGENDA -->
+    <section id="aba-agenda" class="tab-content">
+        <div class="card">
+            <h2>📅 Agenda de Atendimento</h2>
+            <div class="info-box">
+                <strong>Horários disponíveis:</strong><br>
+                • Segunda a Sexta: 18h30 às 22h00 (Remoto/Presencial)<br>
+                • Sábados e Domingos: 09h00 às 18h00
             </div>
-            <div class="form-group">
-                <label for="contato">WhatsApp para Retorno</label>
-                <input type="tel" id="contato" required placeholder="(21) 99504-2184">
-            </div>
-            <div class="form-group">
-                <label for="servico">Tipo de Atendimento</label>
-                <select id="servico">
-                    <option value="Suporte Remoto (AnyDesk)">Suporte Remoto (AnyDesk)</option>
-                    <option value="Formatação / Imagem Windows Otimizada">Formatação / Imagem Windows Otimizada</option>
-                    <option value="Manutenção Preventiva / Limpeza">Manutenção Preventiva / Limpeza</option>
-                    <option value="Redes / Wi-Fi / Impressoras">Redes / Wi-Fi / Impressoras</option>
-                    <option value="Outros Serviços de TI">Outros Serviços de TI</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="anydeskId">ID do AnyDesk (Opcional)</label>
-                <input type="text" id="anydeskId" placeholder="Ex: 123 456 789">
-            </div>
-            <div class="form-group">
-                <label for="descricao">Descrição do Problema</label>
-                <textarea id="descricao" rows="3" required placeholder="Descreva brevemente o que está acontecendo..."></textarea>
-            </div>
-            <button type="submit" class="btn btn-submit">Enviar Solicitação</button>
-            <div id="statusMsg" class="status-msg"></div>
-        </form>
-    </div>
+            <form id="agendaForm" onsubmit="agendarAtendimento(event)">
+                <div class="form-group">
+                    <label for="agendaNome">Seu Nome / Empresa</label>
+                    <input type="text" id="agendaNome" required placeholder="Ex: Maria Souza">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="agendaData">Data Desejada</label>
+                        <input type="date" id="agendaData" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="agendaHora">Horário</label>
+                        <select id="agendaHora" required>
+                            <option value="09:00">09:00 (Fim de semana)</option>
+                            <option value="10:30">10:30 (Fim de semana)</option>
+                            <option value="14:00">14:00 (Fim de semana)</option>
+                            <option value="16:00">16:00 (Fim de semana)</option>
+                            <option value="18:30" selected>18:30</option>
+                            <option value="19:30">19:30</option>
+                            <option value="20:30">20:30</option>
+                            <option value="21:00">21:00</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="agendaModalidade">Modalidade &amp; Serviço</label>
+                    <select id="agendaModalidade">
+                        <option value="Atendimento Remoto (AnyDesk)">Atendimento Remoto (AnyDesk)</option>
+                        <option value="Visita Técnica Presencial (São Gonçalo / Niterói)">Visita Técnica Presencial (São Gonçalo / Niterói)</option>
+                        <option value="Formatação / Imagem Windows Otimizada">Formatação / Imagem Windows Otimizada</option>
+                        <option value="Manutenção Preventiva / Limpeza">Manutenção Preventiva / Limpeza</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-agenda">📆 Solicitar Agendamento</button>
+                <div id="agendaStatusMsg" class="status-msg"></div>
+            </form>
+        </div>
+    </section>
 
-    <!-- Catálogo de Serviços -->
-    <div class="card">
-        <h2>🛠️ Soluções &amp; Serviços</h2>
-        <ul class="services-list">
-            <li>Suporte Técnico Remoto ágil via AnyDesk</li>
-            <li>Formatação com Imagem Windows Customizada e Otimizada</li>
-            <li>Manutenção Preventiva e Corretiva de Computadores e Notebooks</li>
-            <li>Configuração de Redes, Roteadores e Compartilhamento</li>
-            <li>Instalação de Pacote Office e Softwares Corporativos</li>
-        </ul>
-    </div>
+    <!-- ABA 4: ACESSO REMOTO (ANYDESK) -->
+    <section id="aba-remoto" class="tab-content">
+        <div class="card">
+            <h2>🖥️ Acesso Remoto Preferencial (AnyDesk)</h2>
+            <div class="info-box">
+                Utilizamos o <strong>AnyDesk</strong> como ferramenta principal para suporte remoto rápido, leve e criptografado.
+            </div>
+            <ol class="step-list">
+                <li>Caso ainda não tenha o programa, clique no botão de download abaixo e abra o arquivo baixado (não precisa instalar).</li>
+                <li>Localize o número de <strong>9 dígitos (Este Posto de Trabalho)</strong> exibido na tela do AnyDesk.</li>
+                <li>Envie esse código pelo WhatsApp ou abra um chamado para iniciar o atendimento.</li>
+            </ol>
+            <div class="quick-actions" style="margin-top: 1rem;">
+                <a href="https://anydesk.com/pt/downloads" target="_blank" class="btn btn-anydesk">
+                    ⬇️ Baixar AnyDesk Oficial
+                </a>
+                <a href="anydesk:" class="btn btn-submit">
+                    🚀 Abrir App AnyDesk
+                </a>
+                <a href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20meu%20ID%20do%20AnyDesk%20%C3%A9%3A%20" target="_blank" class="btn btn-whatsapp">
+                    📲 Enviar ID no WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABA 5: SERVIÇOS -->
+    <section id="aba-servicos" class="tab-content">
+        <div class="card">
+            <h2>🛠️ Catálogo de Soluções &amp; Serviços</h2>
+            <div class="service-item">
+                <h3>Suporte Técnico Remoto (AnyDesk)</h3>
+                <p>Diagnóstico, remoção de vírus, otimização de desempenho, configuração de e-mails e correção de erros no Windows.</p>
+            </div>
+            <div class="service-item">
+                <h3>Formatação com Imagem Windows Customizada</h3>
+                <p>Instalação limpa e otimizada do Windows já com drivers, pacotes essenciais e ajustes de performance.</p>
+            </div>
+            <div class="service-item">
+                <h3>Manutenção Preventiva e Corretiva</h3>
+                <p>Limpeza interna, troca de pasta térmica, upgrade de SSD/memória RAM e reparo de computadores e notebooks.</p>
+            </div>
+            <div class="service-item">
+                <h3>Redes, Wi-Fi e Impressoras</h3>
+                <p>Configuração de roteadores, repetidores, compartilhamento de arquivos em rede local e instalação de impressoras.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABA 6: CONTATO & INSTALAÇÃO PWA -->
+    <section id="aba-contato" class="tab-content">
+        <div class="card">
+            <h2>📞 Canais Diretos de Atendimento</h2>
+            <div class="contact-row">
+                <a href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20vim%20pelo%20portal%20FABIODMG%20%24UPORT%26!" target="_blank" class="btn btn-whatsapp">
+                    💬 WhatsApp: (21) 99504-2184
+                </a>
+                <a href="mailto:fabio.goncalves@outlook.com?subject=Contato%20Suporte%20TI" class="btn btn-email">
+                    ✉️ E-mail: fabio.goncalves@outlook.com
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📲 Instalar como Aplicativo (PWA)</h2>
+            <div class="info-box">
+                <strong>No iPhone (Safari):</strong> Toque no ícone de <em>Compartilhar</em> (quadrado com seta para cima) e selecione <strong>"Adicionar à Tela de Início"</strong>.<br><br>
+                <strong>No Android (Chrome):</strong> Toque nos <em>três pontinhos (⋮)</em> no canto superior direito e selecione <strong>"Instalar aplicativo"</strong>.
+            </div>
+        </div>
+    </section>
+
 </div>
 
 <footer>
-    <p>&copy; 2026 FABIODMG $UPORT&amp; — Todos os direitos reservados.</p>
+    <p>&copy; 2026 FABIODMG $UPORT&amp; — São Gonçalo / Niterói - RJ</p>
 </footer>
 
 <script>
+    // Alternância entre as 6 abas
+    function abrirAba(abaId, btnElement) {
+        document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById(abaId).classList.add('active');
+        if (btnElement) {
+            btnElement.classList.add('active');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Atalho interno pelos botões da aba Início
+    function irParaAba(abaId, tabIndex) {
+        const botoes = document.querySelectorAll('.tab-btn');
+        abrirAba(abaId, botoes[tabIndex]);
+    }
+
     // Define a data mínima da agenda como hoje
     window.addEventListener('DOMContentLoaded', () => {
         const hoje = new Date().toISOString().split('T')[0];
@@ -329,14 +546,14 @@
         }
     });
 
-    // Registro do Service Worker para funcionamento como PWA
+    // Registro do Service Worker para PWA
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
             navigator.serviceWorker.register('./sw.js').catch(() => {});
         });
     }
 
-    // Tenta abrir o app AnyDesk ou redireciona para download oficial
+    // Inicia AnyDesk com fallback para download
     function iniciarAnyDesk(e) {
         setTimeout(() => {
             if (confirm("Não tem o AnyDesk instalado? Clique em OK para baixar agora.")) {
@@ -353,7 +570,6 @@
         const hora = document.getElementById('agendaHora').value;
         const modalidade = document.getElementById('agendaModalidade').value;
 
-        // Formata data YYYY-MM-DD para DD/MM/YYYY
         const partesData = dataRaw.split('-');
         const dataFormatada = `${partesData[2]}/${partesData[1]}/${partesData[0]}`;
 
@@ -374,7 +590,7 @@
         }, 800);
     }
 
-    // Envio do chamado imediato
+    // Envio do chamado imediato para o WhatsApp
     function enviarChamado(e) {
         e.preventDefault();
         const nome = document.getElementById('nome').value;
