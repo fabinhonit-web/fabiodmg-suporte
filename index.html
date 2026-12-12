@@ -439,7 +439,7 @@
             border-radius: var(--radius-sm);
             padding: 0.65rem 0.85rem;
             color: #f8fafc;
-            font-size: 16px; /* Evita zoom automático no iOS Safari */
+            font-size: 16px;
             line-height: 1.4;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
@@ -475,6 +475,216 @@
         input[type="date"]::-webkit-calendar-picker-indicator {
             filter: invert(1);
             cursor: pointer;
+        }
+
+        /* ABA REMOTO - DETECÇÃO DE DISPOSITIVO E CARD ANYDESK */
+        .device-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: rgba(37, 99, 235, 0.18);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            color: #60a5fa;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            align-self: flex-start;
+        }
+
+        body.light-theme .device-pill {
+            background-color: #dbeafe;
+            border-color: #93c5fd;
+            color: #1d4ed8;
+        }
+
+        .device-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.65rem;
+        }
+
+        .device-btn {
+            min-height: 44px;
+            background-color: var(--bg-input);
+            border: 1px solid #334155;
+            border-radius: var(--radius-sm);
+            color: #e2e8f0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.55rem 0.6rem;
+            transition: all 0.18s ease;
+        }
+
+        .device-btn:hover {
+            border-color: #60a5fa;
+        }
+
+        .device-btn.active {
+            background-color: var(--accent-blue);
+            border-color: #3b82f6;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+        }
+
+        body.light-theme .device-btn {
+            background-color: #f1f5f9;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        body.light-theme .device-btn.active {
+            background-color: var(--accent-blue);
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+
+        .anydesk-card-box {
+            background-color: rgba(220, 38, 38, 0.06);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        body.light-theme .anydesk-card-box {
+            background-color: #fff5f5;
+            border-color: #fca5a5;
+        }
+
+        .anydesk-card-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #f87171;
+            line-height: 1.3;
+        }
+
+        body.light-theme .anydesk-card-title {
+            color: #dc2626;
+        }
+
+        .anydesk-digits-display {
+            background-color: #0f172a;
+            border: 1px solid #26334d;
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 1rem;
+            text-align: center;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #f87171;
+            user-select: all;
+        }
+
+        body.light-theme .anydesk-digits-display {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+            color: #dc2626;
+        }
+
+        .payment-guarantee-box {
+            background-color: rgba(22, 163, 74, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1rem;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+
+        .payment-guarantee-box strong {
+            color: #4ade80;
+        }
+
+        body.light-theme .payment-guarantee-box {
+            background-color: #f0fdf4;
+            border-color: #86efac;
+            color: #1e293b;
+        }
+
+        body.light-theme .payment-guarantee-box strong {
+            color: #15803d;
+        }
+
+        .auth-consent-box {
+            background-color: rgba(220, 38, 38, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .auth-consent-box:hover {
+            border-color: #f87171;
+        }
+
+        .auth-consent-box input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: #2563eb;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .auth-consent-text {
+            font-size: 0.81rem;
+            color: #f1f5f9;
+            line-height: 1.5;
+        }
+
+        body.light-theme .auth-consent-box {
+            background-color: #fef2f2;
+            border-color: #fca5a5;
+        }
+
+        body.light-theme .auth-consent-text {
+            color: #1e293b;
+        }
+
+        .terms-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+
+        .terms-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            line-height: 1.45;
+        }
+
+        .terms-list li::before {
+            content: "•";
+            color: #60a5fa;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        body.light-theme .terms-list {
+            color: #334155;
+        }
+
+        @media (max-width: 480px) {
+            .device-selector-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         /* AVISO TAXA DE ATENDIMENTO REMOTO (ABA CHAMADO) */
@@ -978,6 +1188,7 @@
                         Ver opções de pagamento e termos completos →
                     </button>
                 </div>
+
                 <form class="form-stack" onsubmit="enviarChamadoWpp(event)">
                     <div class="form-group">
                         <label class="form-label" for="chamadoNome">Nome / Empresa</label>
@@ -1063,7 +1274,7 @@
                             </div>
 
                             <div class="file-hint">
-                                💡 Em celulares compatíveis, a imagem será anexada diretamente; no computador, o chamado abrirá no WhatsApp pronto para você colar (`Ctrl + V`) ou enviar o print.
+                                💡 Em celulares compatíveis, a imagem será anexada diretamente; no computador, o chamado abrirá no WhatsApp pronto para você colar (Ctrl + V) ou enviar o print.
                             </div>
                         </div>
                     </div>
@@ -1141,21 +1352,55 @@
         <!-- ABA 4: REMOTO -->
         <section id="tab-remoto" class="tab-pane">
             <div class="panel-card">
+                <div id="deviceDetectedBadge" class="device-pill">Dispositivo detectado: Computador (PC / Mac)</div>
                 <div class="panel-header">
-                    <h2 class="panel-title">🖥️ Acesso Remoto Preferencial (AnyDesk)</h2>
-                    <p class="panel-subtitle">Utilize o AnyDesk para atendimento remoto rápido, seguro e sem precisar instalar programas pesados.</p>
+                    <h2 class="panel-title">Onde você precisa de suporte?</h2>
                 </div>
-                <div class="install-instructions">
-                    <div><strong>1.</strong> Baixe o AnyDesk oficial clicando no botão vermelho abaixo.</div>
-                    <div><strong>2.</strong> Abra o arquivo baixado e localize o código de <strong>9 dígitos (Este Posto de Trabalho)</strong>.</div>
-                    <div><strong>3.</strong> Envie o código pelo WhatsApp para iniciar o suporte imediatamente.</div>
+                <div class="device-selector-grid" role="group" aria-label="Selecionar dispositivo para suporte">
+                    <button type="button" id="btnDevPC" class="device-btn active" onclick="selecionarDispositivo('PC / Mac', this)">
+                        💻 PC / Mac
+                    </button>
+                    <button type="button" id="btnDevAndroid" class="device-btn" onclick="selecionarDispositivo('Android', this)">
+                        🤖 Android
+                    </button>
+                    <button type="button" id="btnDevIOS" class="device-btn" onclick="selecionarDispositivo('iPhone / iPad', this)">
+                        🍎 iPhone / iPad
+                    </button>
                 </div>
-                <div class="action-stack">
-                    <a href="https://anydesk.com/pt/downloads" target="_blank" rel="noopener" class="btn-block btn-red">⬇️ Baixar AnyDesk Oficial</a>
-                    <a href="anydesk:" class="btn-block btn-blue">🚀 Abrir Aplicativo AnyDesk</a>
-                    <a href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20meu%20ID%20do%20AnyDesk%20%C3%A9%3A%20" target="_blank" rel="noopener" class="btn-block btn-green">
-                        📲 Enviar ID AnyDesk no WhatsApp
-                    </a>
+
+                <div class="anydesk-card-box">
+                    <div>
+                        <div class="anydesk-card-title">Suporte Remoto via AnyDesk</div>
+                        <p class="panel-subtitle" style="margin-top: 0.25rem;">Informe o número exibido em <strong>"Este posto de trabalho"</strong> no seu AnyDesk:</p>
+                    </div>
+
+                    <div id="anydeskDigitsDisplay" class="anydesk-digits-display">--- --- ---</div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="remotoAnydeskInput">Endereço AnyDesk (9 ou 10 dígitos):</label>
+                        <input type="text" id="remotoAnydeskInput" class="input-control" inputmode="numeric" maxlength="14" placeholder="Ex: 482 910 374" oninput="atualizarVisorAnyDesk(this)">
+                    </div>
+
+                    <div class="payment-guarantee-box" role="note">
+                        <strong>🛡️ Garantia de Pagamento (R$ 50,00):</strong> A taxa antecipada de <strong>R$ 50,00</strong> só se aplica mediante sua aprovação do acesso remoto e conclusão com sucesso da solicitação. Caso a demanda não seja realizada, a <strong>devolução é imediata</strong>.
+                    </div>
+
+                    <label class="auth-consent-box" for="remotoAutorizacaoCheck">
+                        <input type="checkbox" id="remotoAutorizacaoCheck">
+                        <span class="auth-consent-text">
+                            Autorizo o técnico responsável (<strong>FABIODMG $UPORT&amp;</strong>) a realizar acesso remoto temporário neste dispositivo e declaro ciência da taxa antecipada de <strong>R$ 50,00</strong> (com devolução imediata caso a demanda não seja concluída com sucesso).
+                        </span>
+                    </label>
+
+                    <div class="action-stack">
+                        <button type="button" class="btn-block btn-green" onclick="enviarAcessoRemotoWpp()">
+                            📲 Solicitar Conexão Remota via WhatsApp
+                        </button>
+                        <div class="form-grid-2">
+                            <a id="btnBaixarAnydesk" href="https://anydesk.com/pt/downloads" target="_blank" rel="noopener" class="btn-block btn-red">⬇️ Baixar AnyDesk</a>
+                            <a href="anydesk:" class="btn-block btn-blue">🚀 Abrir AnyDesk</a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1165,7 +1410,7 @@
             <div class="panel-card">
                 <div class="panel-header">
                     <h2 class="panel-title">💳 Pagamento Rápido via PIX</h2>
-                    <p class="panel-subtitle">Após a conclusão do serviço, escolha uma das chaves PIX abaixo e envie o comprovante no WhatsApp.</p>
+                    <p class="panel-subtitle">Após a conclusão ou aprovação do atendimento, escolha uma das chaves PIX abaixo e envie o comprovante no WhatsApp.</p>
                 </div>
 
                 <div class="pix-grid">
@@ -1193,6 +1438,24 @@
                 <a href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20segue%20o%20comprovante%20de%20pagamento%20do%20suporte!" target="_blank" rel="noopener" class="btn-block btn-green">
                     ✅ Enviar Comprovante no WhatsApp
                 </a>
+            </div>
+
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">🛡️ Termos de Atendimento Remoto &amp; Garantia de Reembolso</h2>
+                    <p class="panel-subtitle">Regras claras e garantia integral para o suporte técnico via AnyDesk:</p>
+                </div>
+
+                <div class="payment-guarantee-box" role="note">
+                    <strong>💳 Taxa de Atendimento Remoto (R$ 50,00):</strong> A taxa antecipada de <strong>R$ 50,00</strong> aplica-se exclusivamente mediante sua autorização prévia do acesso remoto e está vinculada à resolução da demanda. Caso o problema não seja solucionado remotamente, a <strong>devolução do valor é imediata via PIX</strong>.
+                </div>
+
+                <ul class="terms-list">
+                    <li><strong>Autorização Expressa:</strong> Nenhum acesso remoto ou cobrança é realizado sem o seu aceite explícito e o envio do código AnyDesk.</li>
+                    <li><strong>Garantia de Devolução Imediata:</strong> Se a falha técnica não puder ser resolvida durante a sessão remota, o estorno integral de R$ 50,00 é efetuado na hora para a chave PIX de origem.</li>
+                    <li><strong>Abatimento em Serviço Presencial:</strong> Caso o diagnóstico remoto aponte defeito físico (hardware) que exija visita presencial ou manutenção em bancada, os R$ 50,00 são abatidos integralmente do orçamento final aprovado.</li>
+                    <li><strong>Transparência e Privacidade:</strong> Você acompanha toda a intervenção na sua tela em tempo real e pode encerrar a conexão AnyDesk a qualquer momento.</li>
+                </ul>
             </div>
         </section>
 
@@ -1258,7 +1521,9 @@
 
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js').catch(() => {});
+            navigator.serviceWorker.register('./sw.js?v=20261211r4').then((reg) => {
+                reg.update();
+            }).catch(() => {});
         });
     }
 
@@ -1283,8 +1548,93 @@
         localStorage.setItem('fabiodmg_tema', isClaro ? 'claro' : 'escuro');
     }
 
+    let dispositivoSelecionado = 'PC / Mac';
+
+    function detectarDispositivoInicial() {
+        const ua = navigator.userAgent || navigator.vendor || window.opera;
+        if (/android/i.test(ua)) {
+            selecionarDispositivo('Android', document.getElementById('btnDevAndroid'), true);
+        } else if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+            selecionarDispositivo('iPhone / iPad', document.getElementById('btnDevIOS'), true);
+        } else {
+            selecionarDispositivo('PC / Mac', document.getElementById('btnDevPC'), true);
+        }
+    }
+
+    function selecionarDispositivo(nomeDispositivo, btn, isAuto = false) {
+        dispositivoSelecionado = nomeDispositivo;
+        document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+
+        const badge = document.getElementById('deviceDetectedBadge');
+        if (badge) {
+            const labelTipo = nomeDispositivo === 'PC / Mac' ? 'Computador (PC / Mac)' : nomeDispositivo;
+            badge.textContent = isAuto
+                ? `Dispositivo detectado: ${labelTipo}`
+                : `Dispositivo selecionado: ${labelTipo}`;
+        }
+
+        const btnBaixar = document.getElementById('btnBaixarAnydesk');
+        if (btnBaixar) {
+            if (nomeDispositivo === 'Android') {
+                btnBaixar.href = 'https://play.google.com/store/apps/details?id=com.anydesk.anydeskandroid';
+            } else if (nomeDispositivo === 'iPhone / iPad') {
+                btnBaixar.href = 'https://apps.apple.com/br/app/anydesk-remote-desktop/id1176131273';
+            } else {
+                btnBaixar.href = 'https://anydesk.com/pt/downloads';
+            }
+        }
+    }
+
+    function atualizarVisorAnyDesk(input) {
+        const digits = input.value.replace(/\D/g, '').slice(0, 10);
+        let formatado = digits;
+        if (digits.length > 3 && digits.length <= 6) {
+            formatado = `${digits.slice(0, 3)} ${digits.slice(3)}`;
+        } else if (digits.length > 6 && digits.length <= 9) {
+            formatado = `${digits.slice(0, 3)} ${digits.slice(3, 6)} ${digits.slice(6)}`;
+        } else if (digits.length === 10) {
+            formatado = `${digits.slice(0, 1)} ${digits.slice(1, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`;
+        }
+        input.value = formatado;
+
+        const visor = document.getElementById('anydeskDigitsDisplay');
+        if (visor) {
+            visor.textContent = formatado ? formatado : '--- --- ---';
+        }
+    }
+
+    function enviarAcessoRemotoWpp() {
+        const input = document.getElementById('remotoAnydeskInput');
+        const check = document.getElementById('remotoAutorizacaoCheck');
+        const codigo = input ? input.value.trim() : '';
+        const apenasNumeros = codigo.replace(/\D/g, '');
+
+        if (apenasNumeros.length < 9) {
+            alert('Por favor, informe o endereço AnyDesk completo (9 ou 10 dígitos) exibido em "Este posto de trabalho".');
+            if (input) input.focus();
+            return;
+        }
+
+        if (!check || !check.checked) {
+            alert('Por favor, marque a caixa de autorização de acesso remoto e ciência da taxa antecipada de R$ 50,00.');
+            if (check) check.focus();
+            return;
+        }
+
+        const msg = encodeURIComponent(
+            `*SOLICITAÇÃO DE ACESSO REMOTO - FABIODMG $UPORT&*\n` +
+            `*Dispositivo:* ${dispositivoSelecionado}\n` +
+            `*Endereço AnyDesk:* ${codigo}\n` +
+            `*Autorização e Ciência:* Autorizo o acesso remoto temporário neste dispositivo e declaro ciência da taxa antecipada de R$ 50,00 (com devolução imediata caso a demanda não seja concluída com sucesso).`
+        );
+
+        window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank');
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
         aplicarTemaSalvo();
+        detectarDispositivoInicial();
         const hoje = new Date().toISOString().split('T')[0];
         const campoData = document.getElementById('agendaData');
         if (campoData) {
