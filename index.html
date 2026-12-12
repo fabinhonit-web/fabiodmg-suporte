@@ -1129,20 +1129,21 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 0.6rem;
-            margin: 0.5rem auto;
+            gap: 0.65rem;
+            margin: 0.6rem auto;
             text-align: center;
         }
 
         .pix-qr-frame {
-            width: 224px;
-            height: 224px;
+            width: 276px;
+            height: 276px;
+            max-width: 100%;
             margin: 0 auto;
             background-color: #ffffff;
-            padding: 8px;
-            border-radius: 14px;
-            border: 2.5px solid #22c55e;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+            padding: 10px;
+            border-radius: 16px;
+            border: 3px solid #22c55e;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1150,8 +1151,8 @@
         }
 
         .pix-qr-frame img {
-            width: 204px;
-            height: 204px;
+            width: 252px;
+            height: 252px;
             max-width: 100%;
             max-height: 100%;
             object-fit: contain;
@@ -1161,9 +1162,9 @@
         }
 
         .pix-qr-caption {
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             color: #86efac;
-            font-weight: 600;
+            font-weight: 700;
             text-align: center;
             width: 100%;
         }
@@ -1952,7 +1953,7 @@
 
                     <div class="pix-qr-wrapper">
                         <div class="pix-qr-frame">
-                            <img src="data:image/png;base64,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" alt="QR Code PIX R$ 50,00 - FABIODMG $UPORT&amp;">
+                            <img src="data:image/png;base64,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" alt="QR Code PIX R$ 50,00 - FABIODMG $UPORT&amp;">
                         </div>
                         <div class="pix-qr-caption">📱 Aponte a câmera do app do seu banco (R$ 50,00)</div>
                     </div>
@@ -1978,11 +1979,19 @@
                         Clique no botão abaixo para abrir ou solicitar o <strong>link de pagamento seguro por cartão</strong> no valor de <strong>R$ 50,00</strong>.
                     </div>
                     <div id="payCardLinkContainer" class="card-link-box">
+                        <div class="form-group" style="margin-bottom: 0.25rem;">
+                            <label class="form-label" for="customCardLinkInput">🔗 Link Próprio de Checkout / Maquininha Online (Opcional):</label>
+                            <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+                                <input type="url" id="customCardLinkInput" class="input-control" style="flex: 1; min-width: 200px; font-size: 0.85rem;" placeholder="Cole aqui seu link (ex: https://link.mercadopago.com.br/...)" oninput="salvarLinkCartaoProprio(this.value)">
+                                <button type="button" class="btn-proto-sm btn-proto-copy" style="min-height: 44px; padding: 0 0.85rem;" onclick="limparLinkCartaoProprio()">Limpar</button>
+                            </div>
+                            <span id="cardLinkStatusHint" class="file-hint">Usando solicitação via WhatsApp por padrão. Cole acima seu link próprio (Mercado Pago, InfinitePay, PagBank, SumUp, etc.) para ativá-lo automaticamente.</span>
+                        </div>
                         <a id="btnAbrirLinkCartao" href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20gostaria%20do%20link%20seguro%20de%20pagamento%20no%20cart%C3%A3o%20no%20valor%20de%20R%24%2050%2C00%20para%20o%20Suporte%20Remoto." target="_blank" rel="noopener" class="btn-block btn-blue">
                             🔗 Acessar / Solicitar Link de Pagamento no Cartão (R$ 50,00)
                         </a>
                         <button type="button" class="btn-copy-dark" onclick="copiarLinkCartao(this)">
-                            📋 Copiar Link de Solicitação de Pagamento (Cartão)
+                            📋 Copiar Link de Pagamento (Cartão)
                         </button>
                     </div>
                 </div>
@@ -2080,7 +2089,7 @@
 
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js?v=20261211r10').then((reg) => {
+            navigator.serviceWorker.register('./sw.js?v=20261211r11').then((reg) => {
                 reg.update();
             }).catch(() => {});
         });
@@ -2256,6 +2265,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
         aplicarTemaSalvo();
+        atualizarBotaoLinkCartao('Cartão de Crédito');
         detectarDispositivoInicial();
         const hoje = new Date().toISOString().split('T')[0];
         const campoData = document.getElementById('agendaData');
@@ -2453,12 +2463,8 @@
                     outroDesc.innerHTML = 'Clique abaixo para receber os <strong>dados bancários</strong> para transferência no valor de <strong>R$ 50,00</strong> (Favorecido: Fábio de Magalhães Gonçalves).';
                 } else {
                     if (cardBox) cardBox.style.display = 'flex';
-                    if (btnLinkCartao) {
-                        const msgCartao = encodeURIComponent(`Olá Fábio, gostaria do link seguro de pagamento via ${forma} no valor de R$ 50,00 para o Suporte Remoto.`);
-                        btnLinkCartao.href = `https://wa.me/5521995042184?text=${msgCartao}`;
-                        btnLinkCartao.textContent = `🔗 Abrir Link de Pagamento (${forma} - R$ 50,00)`;
-                    }
-                    outroDesc.innerHTML = `Use o link direto abaixo ou confirme para receber o <strong>link de pagamento seguro (${forma})</strong> no valor de <strong>R$ 50,00</strong>.`;
+                    atualizarBotaoLinkCartao(forma);
+                    outroDesc.innerHTML = `Use o link direto abaixo ou informe seu link próprio de checkout para pagamento via <strong>${forma}</strong> no valor de <strong>R$ 50,00</strong>.`;
                 }
             }
         }
@@ -2639,6 +2645,70 @@
         }).catch(() => {
             prompt('Copie o código PIX Copia e Cola abaixo:', PIX_BRCODE_50);
         });
+    }
+
+    
+    // Cole aqui entre aspas o seu link fixo de checkout (ex: Mercado Pago, InfinitePay, PagBank) se quiser deixá-lo fixo no código:
+    const LINK_CARTAO_PROPRIO_PADRAO = "";
+
+    function obterLinkCartaoAtivo() {
+        const salvo = localStorage.getItem('fabiodmg_link_cartao');
+        if (salvo && salvo.trim().startsWith('http')) {
+            return salvo.trim();
+        }
+        if (LINK_CARTAO_PROPRIO_PADRAO && LINK_CARTAO_PROPRIO_PADRAO.trim().startsWith('http')) {
+            return LINK_CARTAO_PROPRIO_PADRAO.trim();
+        }
+        return "";
+    }
+
+    function atualizarBotaoLinkCartao(forma = formaPagamentoSelecionada) {
+        const btnLinkCartao = document.getElementById('btnAbrirLinkCartao');
+        const hint = document.getElementById('cardLinkStatusHint');
+        const input = document.getElementById('customCardLinkInput');
+        const linkProprio = obterLinkCartaoAtivo();
+
+        if (input && linkProprio && !input.value) {
+            input.value = linkProprio;
+        }
+
+        if (linkProprio) {
+            if (btnLinkCartao) {
+                btnLinkCartao.href = linkProprio;
+                btnLinkCartao.textContent = `💳 Pagar Agora no Link Próprio (${forma} - R$ 50,00)`;
+            }
+            if (hint) {
+                hint.textContent = `✅ Link próprio ativo: ${linkProprio}`;
+                hint.style.color = '#4ade80';
+            }
+        } else {
+            const msgCartao = encodeURIComponent(`Olá Fábio, gostaria do link seguro de pagamento via ${forma} no valor de R$ 50,00 para o Suporte Remoto.`);
+            if (btnLinkCartao) {
+                btnLinkCartao.href = `https://wa.me/5521995042184?text=${msgCartao}`;
+                btnLinkCartao.textContent = `🔗 Solicitar Link de Pagamento (${forma} - R$ 50,00)`;
+            }
+            if (hint) {
+                hint.textContent = 'Usando solicitação via WhatsApp por padrão. Cole acima seu link próprio (Mercado Pago, InfinitePay, PagBank, SumUp, etc.) para ativá-lo automaticamente.';
+                hint.style.color = '';
+            }
+        }
+    }
+
+    function salvarLinkCartaoProprio(valor) {
+        const limpo = (valor || '').trim();
+        if (limpo) {
+            localStorage.setItem('fabiodmg_link_cartao', limpo);
+        } else {
+            localStorage.removeItem('fabiodmg_link_cartao');
+        }
+        atualizarBotaoLinkCartao();
+    }
+
+    function limparLinkCartaoProprio() {
+        const input = document.getElementById('customCardLinkInput');
+        if (input) input.value = '';
+        localStorage.removeItem('fabiodmg_link_cartao');
+        atualizarBotaoLinkCartao();
     }
 
     function copiarLinkCartao(btnEl) {
