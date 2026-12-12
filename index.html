@@ -6,6 +6,8 @@
     <meta name="theme-color" content="#0b1120">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FABIODMG TI">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='36' fill='%230b1120'/><rect x='6' y='6' width='168' height='168' rx='30' fill='%23131c31' stroke='%232563eb' stroke-width='6'/><text x='90' y='82' font-family='Arial,sans-serif' font-weight='900' font-size='30' fill='%23ffffff' text-anchor='middle'>FABIODMG</text><text x='90' y='124' font-family='Arial,sans-serif' font-weight='800' font-size='26' fill='%2338bdf8' text-anchor='middle'>$UPORT%26</text></svg>">
     <title>FABIODMG $UPORT& | Central de Atendimento & Suporte TI</title>
     <link rel="manifest" href="manifest.json">
     <style>
@@ -1018,6 +1020,292 @@
             background-color: var(--bg-body);
         }
 
+
+        /* ABA PAGAMENTO - LAYOUT IDÊNTICO AOS PRINTS */
+        .pay-guarantee-card {
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(19, 28, 49, 0.95) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        body.light-theme .pay-guarantee-card {
+            background: linear-gradient(180deg, #ecfdf5 0%, #f8fafc 100%);
+            border-color: #6ee7b7;
+        }
+
+        .pay-fee-banner {
+            background-color: #0b1324;
+            border: 1px solid #26334d;
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .pay-fee-banner-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .pay-fee-banner-value {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: #4ade80;
+            white-space: nowrap;
+        }
+
+        body.light-theme .pay-fee-banner {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+        }
+
+        body.light-theme .pay-fee-banner-label {
+            color: #1e293b;
+        }
+
+        body.light-theme .pay-fee-banner-value {
+            color: #16a34a;
+        }
+
+        .pay-info-box {
+            background-color: #0f172a;
+            border: 1px solid #26334d;
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1.05rem;
+            font-size: 0.83rem;
+            color: #cbd5e1;
+            line-height: 1.55;
+        }
+
+        .pay-info-box strong {
+            color: #ffffff;
+        }
+
+        body.light-theme .pay-info-box {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+            color: #334155;
+        }
+
+        body.light-theme .pay-info-box strong {
+            color: #0f172a;
+        }
+
+        .pay-methods-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .pay-method-btn {
+            background-color: #0f172a;
+            border: 1px solid #26334d;
+            border-radius: var(--radius-sm);
+            padding: 0.85rem 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.18s ease;
+        }
+
+        .pay-method-btn:hover {
+            border-color: #60a5fa;
+        }
+
+        .pay-method-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        .pay-method-sub {
+            font-size: 0.74rem;
+            color: #94a3b8;
+        }
+
+        .pay-method-btn.active {
+            background-color: rgba(22, 163, 74, 0.14);
+            border: 1.5px solid #22c55e;
+        }
+
+        .pay-method-btn.active .pay-method-title {
+            color: #4ade80;
+        }
+
+        .pay-method-btn.active .pay-method-sub {
+            color: #86efac;
+        }
+
+        body.light-theme .pay-method-btn {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        body.light-theme .pay-method-title {
+            color: #0f172a;
+        }
+
+        body.light-theme .pay-method-sub {
+            color: #475569;
+        }
+
+        body.light-theme .pay-method-btn.active {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+        }
+
+        body.light-theme .pay-method-btn.active .pay-method-title {
+            color: #15803d;
+        }
+
+        body.light-theme .pay-method-btn.active .pay-method-sub {
+            color: #166534;
+        }
+
+        .pay-detail-panel {
+            background-color: rgba(22, 163, 74, 0.08);
+            border: 1px dashed #22c55e;
+            border-radius: var(--radius-sm);
+            padding: 1.05rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        body.light-theme .pay-detail-panel {
+            background-color: #f0fdf4;
+            border-color: #16a34a;
+        }
+
+        .pay-detail-label {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: #f8fafc;
+            text-align: left;
+        }
+
+        body.light-theme .pay-detail-label {
+            color: #0f172a;
+        }
+
+        .pay-detail-key {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #4ade80;
+            text-align: center;
+            padding: 0.3rem 0;
+            letter-spacing: 0.5px;
+        }
+
+        body.light-theme .pay-detail-key {
+            color: #15803d;
+        }
+
+        .pay-detail-owner {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            text-align: center;
+            line-height: 1.45;
+        }
+
+        body.light-theme .pay-detail-owner {
+            color: #334155;
+        }
+
+        .btn-copy-dark {
+            width: 100%;
+            min-height: 42px;
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: var(--radius-sm);
+            color: #f8fafc;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+
+        .btn-copy-dark:hover {
+            background-color: #1e293b;
+            border-color: #60a5fa;
+        }
+
+        body.light-theme .btn-copy-dark {
+            background-color: #ffffff;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .pay-consent-box {
+            background-color: rgba(22, 163, 74, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            border-radius: var(--radius-sm);
+            padding: 0.95rem 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            cursor: pointer;
+        }
+
+        .pay-consent-box input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            margin-top: 2px;
+            accent-color: #16a34a;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .pay-consent-text {
+            font-size: 0.81rem;
+            color: #f1f5f9;
+            line-height: 1.5;
+        }
+
+        body.light-theme .pay-consent-box {
+            background-color: #ecfdf5;
+            border-color: #6ee7b7;
+        }
+
+        body.light-theme .pay-consent-text {
+            color: #1e293b;
+        }
+
+        .btn-orange {
+            background-color: #ea580c;
+            color: #ffffff;
+        }
+
+        .btn-orange:hover {
+            background-color: #c2410c;
+        }
+
+        @media (max-width: 480px) {
+            .pay-methods-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* RESPONSIVIDADE CELULAR E TABLET */
         @media (max-width: 640px) {
             body {
@@ -1394,73 +1682,159 @@
 
                     <div class="action-stack">
                         <button type="button" class="btn-block btn-green" onclick="enviarAcessoRemotoWpp()">
-                            📲 Solicitar Conexão Remota via WhatsApp
+                            Enviar ID AnyDesk no WhatsApp
                         </button>
-                        <div class="form-grid-2">
-                            <a id="btnBaixarAnydesk" href="https://anydesk.com/pt/downloads" target="_blank" rel="noopener" class="btn-block btn-red">⬇️ Baixar AnyDesk</a>
-                            <a href="anydesk:" class="btn-block btn-blue">🚀 Abrir AnyDesk</a>
-                        </div>
+                        <button type="button" class="btn-block btn-blue" onclick="irParaAbaIndex(4)">
+                            Ir para Opções de Pagamento (R$ 50,00)
+                        </button>
+                        <button type="button" class="btn-block btn-orange" onclick="enviarAcessoRemotoEmail()">
+                            Enviar ID AnyDesk por E-mail
+                        </button>
+                        <a href="anydesk:" onclick="abrirAnyDesk(event)" class="btn-block btn-dark-outline">
+                            Abrir Aplicativo AnyDesk
+                        </a>
                     </div>
+                </div>
+
+                <!-- PASSO A PASSO DINÂMICO POR DISPOSITIVO -->
+                <div class="panel-card" style="background-color: #0f172a; border-color: #26334d;">
+                    <div class="panel-header">
+                        <h3 id="remotoStepsTitle" class="panel-title">Passo a passo no Computador (Windows / Mac)</h3>
+                    </div>
+                    <ol id="remotoStepsList" style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.84rem; color: #cbd5e1; line-height: 1.5;">
+                        <li>Abra o <strong>AnyDesk</strong> no seu computador.</li>
+                        <li>Digite os 9 ou 10 números em vermelho acima e marque a autorização.</li>
+                        <li>Clique em <strong>Aceitar</strong> quando o pedido de conexão aparecer.</li>
+                    </ol>
+                    <a id="btnBaixarAnydesk" href="https://anydesk.com/pt/downloads" target="_blank" rel="noopener" class="remote-fee-link" style="margin-top: 0.2rem;">
+                        ⬇️ Não tem o AnyDesk? Clique aqui para baixar
+                    </a>
                 </div>
             </div>
         </section>
 
         <!-- ABA 5: PAGAMENTO -->
         <section id="tab-pagamento" class="tab-pane">
-            <div class="panel-card">
+            <!-- CARD 1: PAGAMENTO & GARANTIA DE ATENDIMENTO -->
+            <div class="pay-guarantee-card">
                 <div class="panel-header">
-                    <h2 class="panel-title">💳 Pagamento Rápido via PIX</h2>
-                    <p class="panel-subtitle">Após a conclusão ou aprovação do atendimento, escolha uma das chaves PIX abaixo e envie o comprovante no WhatsApp.</p>
+                    <h2 class="panel-title">💳 Pagamento &amp; Garantia de Atendimento</h2>
+                    <p class="panel-subtitle">Transparência total antes de iniciar a sessão de suporte remoto:</p>
                 </div>
 
-                <div class="pix-grid">
-                    <!-- OPÇÃO 1: CPF -->
-                    <div class="pix-box">
-                        <span class="pix-badge primary">1ª Opção • Chave PIX (CPF)</span>
-                        <div class="pix-key">032.284.927-61</div>
-                        <div class="pix-owner">Favorecido: Fábio de Magalhães Gonçalves</div>
-                        <button type="button" class="btn-block btn-blue btn-copy-sm" onclick="copiarChavePix('032.284.927-61', 'CPF')">
-                            📋 Copiar Chave PIX (CPF)
-                        </button>
-                    </div>
-
-                    <!-- OPÇÃO 2: CELULAR -->
-                    <div class="pix-box secondary">
-                        <span class="pix-badge secondary">2ª Opção • Chave PIX (Celular)</span>
-                        <div class="pix-key">(21) 99504-2184</div>
-                        <div class="pix-owner">Favorecido: Fábio de Magalhães Gonçalves</div>
-                        <button type="button" class="btn-block btn-dark-outline btn-copy-sm" onclick="copiarChavePix('21995042184', 'Celular')">
-                            📱 Copiar Chave PIX (Celular)
-                        </button>
-                    </div>
+                <div class="pay-fee-banner">
+                    <span class="pay-fee-banner-label">Taxa Antecipada de Suporte Remoto</span>
+                    <span class="pay-fee-banner-value">R$ 50,00</span>
                 </div>
 
-                <a href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20segue%20o%20comprovante%20de%20pagamento%20do%20suporte!" target="_blank" rel="noopener" class="btn-block btn-green">
-                    ✅ Enviar Comprovante no WhatsApp
-                </a>
+                <div class="pay-info-box">
+                    ✅ <strong>Condição de Cobrança:</strong> Será cobrada uma taxa antecipada de pagamento no valor de <strong>R$ 50,00</strong> somente após o acesso remoto ser <strong>aceito e aprovado por você (usuário)</strong>, vinculada à realização da demanda com sucesso.
+                </div>
+
+                <div class="pay-info-box">
+                    🔄 <strong>Reembolso Garantido e Imediato:</strong> Caso a demanda solicitada por você <strong>não seja realizada com sucesso</strong>, a <strong>devolução integral do pagamento (R$ 50,00) será imediata</strong>, sem burocracia.
+                </div>
             </div>
 
+            <!-- CARD 2: ESCOLHA A FORMA DE PAGAMENTO -->
             <div class="panel-card">
                 <div class="panel-header">
-                    <h2 class="panel-title">🛡️ Termos de Atendimento Remoto &amp; Garantia de Reembolso</h2>
-                    <p class="panel-subtitle">Regras claras e garantia integral para o suporte técnico via AnyDesk:</p>
+                    <h2 class="panel-title">Escolha a Forma de Pagamento</h2>
+                    <p class="panel-subtitle">Selecione como deseja efetuar o pagamento antecipado de <strong>R$ 50,00</strong>:</p>
                 </div>
 
-                <div class="payment-guarantee-box" role="note">
-                    <strong>💳 Taxa de Atendimento Remoto (R$ 50,00):</strong> A taxa antecipada de <strong>R$ 50,00</strong> aplica-se exclusivamente mediante sua autorização prévia do acesso remoto e está vinculada à resolução da demanda. Caso o problema não seja solucionado remotamente, a <strong>devolução do valor é imediata via PIX</strong>.
+                <div class="pay-methods-grid" role="group" aria-label="Formas de pagamento">
+                    <button type="button" id="payOptPix" class="pay-method-btn active" onclick="selecionarFormaPagamento('PIX Instantâneo', this)">
+                        <span class="pay-method-title">⚡ PIX Instantâneo</span>
+                        <span class="pay-method-sub">Liberação na hora</span>
+                    </button>
+
+                    <button type="button" id="payOptCredito" class="pay-method-btn" onclick="selecionarFormaPagamento('Cartão de Crédito', this)">
+                        <span class="pay-method-title">💳 Cartão de Crédito</span>
+                        <span class="pay-method-sub">Solicitar link seguro</span>
+                    </button>
+
+                    <button type="button" id="payOptDebito" class="pay-method-btn" onclick="selecionarFormaPagamento('Cartão de Débito', this)">
+                        <span class="pay-method-title">🏧 Cartão de Débito</span>
+                        <span class="pay-method-sub">Solicitar link seguro</span>
+                    </button>
+
+                    <button type="button" id="payOptTransf" class="pay-method-btn" onclick="selecionarFormaPagamento('Transferência', this)">
+                        <span class="pay-method-title">🏦 Transferência</span>
+                        <span class="pay-method-sub">Dados bancários no WhatsApp</span>
+                    </button>
                 </div>
 
-                <ul class="terms-list">
-                    <li><strong>Autorização Expressa:</strong> Nenhum acesso remoto ou cobrança é realizado sem o seu aceite explícito e o envio do código AnyDesk.</li>
-                    <li><strong>Garantia de Devolução Imediata:</strong> Se a falha técnica não puder ser resolvida durante a sessão remota, o estorno integral de R$ 50,00 é efetuado na hora para a chave PIX de origem.</li>
-                    <li><strong>Abatimento em Serviço Presencial:</strong> Caso o diagnóstico remoto aponte defeito físico (hardware) que exija visita presencial ou manutenção em bancada, os R$ 50,00 são abatidos integralmente do orçamento final aprovado.</li>
-                    <li><strong>Transparência e Privacidade:</strong> Você acompanha toda a intervenção na sua tela em tempo real e pode encerrar a conexão AnyDesk a qualquer momento.</li>
-                </ul>
+                <!-- DETALHE DINÂMICO DA FORMA SELECIONADA -->
+                <div id="payDetailPix" class="pay-detail-panel">
+                    <div class="pay-detail-label">Chave PIX (Celular / WhatsApp):</div>
+                    <div class="pay-detail-key">21995042184</div>
+                    <div class="pay-detail-owner">
+                        Favorecido: <strong>Fábio de Magalhães Gonçalves (FABIODMG $UPORT&amp;)</strong> • Valor: <strong>R$ 50,00</strong>
+                    </div>
+                    <button type="button" class="btn-copy-dark" onclick="copiarChavePix('21995042184', 'Celular / WhatsApp')">
+                        📋 Copiar Chave PIX (21995042184)
+                    </button>
+                </div>
+
+                <div id="payDetailOutro" class="pay-detail-panel" style="display: none;">
+                    <div id="payOutroTitulo" class="pay-detail-label">Cartão de Crédito</div>
+                    <div id="payOutroDesc" class="pay-detail-owner" style="text-align: left;">
+                        Clique em um dos botões abaixo para solicitar o link de pagamento seguro ou dados bancários no valor de <strong>R$ 50,00</strong>.
+                    </div>
+                </div>
+
+                <!-- CHECKBOX DE ACEITE -->
+                <label class="pay-consent-box" for="payConcordanciaCheck">
+                    <input type="checkbox" id="payConcordanciaCheck">
+                    <span class="pay-consent-text">
+                        <strong>Concordo com o pagamento antecipado de R$ 50,00 mediante aceitação/aprovação do acesso remoto e conclusão com sucesso da demanda, ciente de que, caso a demanda não seja realizada, terei devolução imediata do valor pago.</strong>
+                    </span>
+                </label>
+
+                <!-- BOTÕES DE CONFIRMAÇÃO -->
+                <div class="action-stack">
+                    <button type="button" class="btn-block btn-green" onclick="confirmarPagamentoWpp()">
+                        Confirmar Opção e Enviar Comprovante no WhatsApp
+                    </button>
+                    <button type="button" class="btn-block btn-orange" onclick="confirmarPagamentoEmail()">
+                        Confirmar Opção de Pagamento por E-mail
+                    </button>
+                </div>
             </div>
         </section>
 
         <!-- ABA 6: CONTATO / APP -->
         <section id="tab-mais" class="tab-pane">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h2 class="panel-title">📞 Canais Diretos &amp; Salvar Contato</h2>
+                    <p class="panel-subtitle">Adicione o cartão de contato oficial de <strong>FABIODMG $UPORT&amp;</strong> na agenda do seu celular ou fale diretamente:</p>
+                </div>
+                <div class="install-instructions">
+                    <div><strong>Responsável Técnico:</strong> Fábio de Magalhães Gonçalves (Analista de Suporte de TI)</div>
+                    <div><strong>Área de Atendimento:</strong> Remoto (Todo o Brasil via AnyDesk) • Presencial (São Gonçalo &amp; Niterói - RJ)</div>
+                    <div><strong>Horário:</strong> Seg a Sex: 18:30 às 22:00 | Sáb e Dom: 09:00 às 18:00</div>
+                </div>
+                <div class="action-stack">
+                    <button type="button" class="btn-block btn-amber" onclick="baixarVCard()">
+                        💾 Salvar Contato na Agenda (.vcf)
+                    </button>
+                    <a href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20vim%20pelo%20App%20FABIODMG%20%24UPORT%26!" target="_blank" rel="noopener" class="btn-block btn-green">
+                        💬 WhatsApp: (21) 99504-2184
+                    </a>
+                    <a href="tel:+5521995042184" class="btn-block btn-dark-outline">
+                        📱 Ligar Agora: (21) 99504-2184
+                    </a>
+                    <a href="mailto:fabio.goncalves@outlook.com?subject=Contato%20Suporte%20TI%20-%20FABIODMG" class="btn-block btn-blue">
+                        ✉️ E-mail: fabio.goncalves@outlook.com
+                    </a>
+                    <button type="button" class="btn-block btn-dark-outline" onclick="compartilharApp()">
+                        🔗 Compartilhar Link do App de Suporte
+                    </button>
+                </div>
+            </div>
+
             <div class="panel-card">
                 <div class="panel-header">
                     <h2 class="panel-title">📲 Instalar Atalho na Tela Inicial (Web App)</h2>
@@ -1471,24 +1845,6 @@
                     <div><strong>iPhone / iPad (Safari):</strong> Toque no botão <strong>Compartilhar (⍐)</strong> na barra inferior &gt; <strong>Adicionar à Tela de Início</strong>.</div>
                 </div>
                 <button type="button" class="btn-block btn-blue" onclick="instalarPWA()">Instalar Aplicativo Agora</button>
-            </div>
-
-            <div class="panel-card">
-                <div class="panel-header">
-                    <h2 class="panel-title">📞 Salvar Contato do Suporte</h2>
-                    <p class="panel-subtitle">Adicione o WhatsApp e E-mail de <strong>FABIODMG $UPORT&amp;</strong> diretamente na agenda do seu celular:</p>
-                </div>
-                <div class="action-stack">
-                    <button type="button" class="btn-block btn-dark-outline" onclick="baixarVCard()">
-                        💾 Salvar Contato na Agenda (.vcf)
-                    </button>
-                    <a href="https://wa.me/5521995042184" target="_blank" rel="noopener" class="btn-block btn-green">
-                        💬 WhatsApp: (21) 99504-2184
-                    </a>
-                    <a href="mailto:fabio.goncalves@outlook.com" class="btn-block btn-blue">
-                        ✉️ E-mail: fabio.goncalves@outlook.com
-                    </a>
-                </div>
             </div>
         </section>
 
@@ -1521,7 +1877,7 @@
 
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js?v=20261211r4').then((reg) => {
+            navigator.serviceWorker.register('./sw.js?v=20261211r7').then((reg) => {
                 reg.update();
             }).catch(() => {});
         });
@@ -1575,15 +1931,78 @@
         }
 
         const btnBaixar = document.getElementById('btnBaixarAnydesk');
-        if (btnBaixar) {
-            if (nomeDispositivo === 'Android') {
-                btnBaixar.href = 'https://play.google.com/store/apps/details?id=com.anydesk.anydeskandroid';
-            } else if (nomeDispositivo === 'iPhone / iPad') {
-                btnBaixar.href = 'https://apps.apple.com/br/app/anydesk-remote-desktop/id1176131273';
-            } else {
-                btnBaixar.href = 'https://anydesk.com/pt/downloads';
+        const stepsTitle = document.getElementById('remotoStepsTitle');
+        const stepsList = document.getElementById('remotoStepsList');
+
+        if (nomeDispositivo === 'Android') {
+            if (btnBaixar) btnBaixar.href = 'https://play.google.com/store/apps/details?id=com.anydesk.anydeskandroid';
+            if (stepsTitle) stepsTitle.textContent = 'Passo a passo no Celular / Tablet Android';
+            if (stepsList) {
+                stepsList.innerHTML = `
+                    <li>Abra o app <strong>AnyDesk</strong> (e o plugin de controle, se solicitado).</li>
+                    <li>Digite os 9 ou 10 números em vermelho acima e marque a autorização.</li>
+                    <li>Toque em <strong>Aceitar</strong> e ative a permissão de acessibilidade quando solicitado.</li>
+                `;
+            }
+        } else if (nomeDispositivo === 'iPhone / iPad') {
+            if (btnBaixar) btnBaixar.href = 'https://apps.apple.com/br/app/anydesk-remote-desktop/id1176131273';
+            if (stepsTitle) stepsTitle.textContent = 'Passo a passo no iPhone / iPad (iOS)';
+            if (stepsList) {
+                stepsList.innerHTML = `
+                    <li>Abra o aplicativo <strong>AnyDesk</strong> no seu iPhone ou iPad.</li>
+                    <li>Digite os 9 ou 10 números em vermelho acima e marque a autorização.</li>
+                    <li>Toque em <strong>Aceitar</strong> e inicie a transmissão de tela para suporte visual.</li>
+                `;
+            }
+        } else {
+            if (btnBaixar) btnBaixar.href = 'https://anydesk.com/pt/downloads';
+            if (stepsTitle) stepsTitle.textContent = 'Passo a passo no Computador (Windows / Mac)';
+            if (stepsList) {
+                stepsList.innerHTML = `
+                    <li>Abra o <strong>AnyDesk</strong> no seu computador.</li>
+                    <li>Digite os 9 ou 10 números em vermelho acima e marque a autorização.</li>
+                    <li>Clique em <strong>Aceitar</strong> quando o pedido de conexão aparecer.</li>
+                `;
             }
         }
+    }
+
+    function enviarAcessoRemotoEmail() {
+        const input = document.getElementById('remotoAnydeskInput');
+        const check = document.getElementById('remotoAutorizacaoCheck');
+        const codigo = input ? input.value.trim() : '';
+        const apenasNumeros = codigo.replace(/\D/g, '');
+
+        if (apenasNumeros.length < 9) {
+            alert('Por favor, informe o endereço AnyDesk completo (9 ou 10 dígitos) exibido em "Este posto de trabalho".');
+            if (input) input.focus();
+            return;
+        }
+
+        if (!check || !check.checked) {
+            alert('Por favor, marque a caixa de autorização de acesso remoto e ciência da taxa antecipada de R$ 50,00.');
+            if (check) check.focus();
+            return;
+        }
+
+        const assunto = encodeURIComponent(`Solicitação de Acesso Remoto AnyDesk (${codigo}) - FABIODMG $UPORT&`);
+        const corpo = encodeURIComponent(
+            `Olá Fábio,
+
+` +
+            `Solicito conexão de suporte remoto com os dados abaixo:
+` +
+            `- Dispositivo: ${dispositivoSelecionado}
+` +
+            `- Endereço AnyDesk: ${codigo}
+` +
+            `- Autorização e Ciência: Autorizo o acesso remoto temporário neste dispositivo e declaro ciência da taxa antecipada de R$ 50,00 (com devolução imediata caso a demanda não seja concluída com sucesso).
+
+` +
+            `Atenciosamente,`
+        );
+
+        window.location.href = `mailto:fabio.goncalves@outlook.com?subject=${assunto}&body=${corpo}`;
     }
 
     function atualizarVisorAnyDesk(input) {
@@ -1639,6 +2058,18 @@
         const campoData = document.getElementById('agendaData');
         if (campoData) {
             campoData.min = hoje;
+        }
+        const hashMap = {
+            '#inicio': 0,
+            '#chamado': 1,
+            '#agenda': 2,
+            '#remoto': 3,
+            '#pagamento': 4,
+            '#contato': 5,
+            '#mais': 5
+        };
+        if (window.location.hash && hashMap[window.location.hash] !== undefined) {
+            irParaAbaIndex(hashMap[window.location.hash]);
         }
     });
 
@@ -1786,35 +2217,148 @@
         window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank');
     }
 
+
+    let formaPagamentoSelecionada = 'PIX Instantâneo';
+
+    function selecionarFormaPagamento(forma, btn) {
+        formaPagamentoSelecionada = forma;
+        document.querySelectorAll('.pay-method-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+
+        const panelPix = document.getElementById('payDetailPix');
+        const panelOutro = document.getElementById('payDetailOutro');
+        const outroTitulo = document.getElementById('payOutroTitulo');
+        const outroDesc = document.getElementById('payOutroDesc');
+
+        if (forma === 'PIX Instantâneo') {
+            if (panelPix) panelPix.style.display = 'flex';
+            if (panelOutro) panelOutro.style.display = 'none';
+        } else {
+            if (panelPix) panelPix.style.display = 'none';
+            if (panelOutro) panelOutro.style.display = 'flex';
+            if (outroTitulo) outroTitulo.textContent = `${forma} — Valor: R$ 50,00`;
+            if (outroDesc) {
+                if (forma === 'Transferência') {
+                    outroDesc.innerHTML = 'Clique abaixo para receber os <strong>dados bancários</strong> para transferência no valor de <strong>R$ 50,00</strong> (Favorecido: Fábio de Magalhães Gonçalves).';
+                } else {
+                    outroDesc.innerHTML = `Clique abaixo para solicitar o <strong>link de pagamento seguro (${forma})</strong> no valor de <strong>R$ 50,00</strong>.`;
+                }
+            }
+        }
+    }
+
+    function validarConcordanciaPagamento() {
+        const check = document.getElementById('payConcordanciaCheck');
+        if (!check || !check.checked) {
+            alert('Por favor, marque a caixa de concordância com o pagamento antecipado de R$ 50,00 antes de confirmar.');
+            if (check) check.focus();
+            return false;
+        }
+        return true;
+    }
+
+    function confirmarPagamentoWpp() {
+        if (!validarConcordanciaPagamento()) return;
+
+        const msg = encodeURIComponent(
+            `*CONFIRMAÇÃO DE PAGAMENTO - FABIODMG $UPORT&*\n` +
+            `*Forma Escolhida:* ${formaPagamentoSelecionada}\n` +
+            `*Valor:* R$ 50,00 (Taxa Antecipada de Suporte Remoto)\n` +
+            `*Termo Aceito:* Concordo com o pagamento antecipado de R$ 50,00 mediante aceitação/aprovação do acesso remoto e conclusão com sucesso da demanda, ciente da devolução imediata caso a demanda não seja realizada.\n\n` +
+            `Segue o comprovante / solicitação abaixo:`
+        );
+
+        window.open(`https://wa.me/5521995042184?text=${msg}`, '_blank');
+    }
+
+    function confirmarPagamentoEmail() {
+        if (!validarConcordanciaPagamento()) return;
+
+        const assunto = encodeURIComponent(`Confirmação de Pagamento (${formaPagamentoSelecionada}) - FABIODMG $UPORT&`);
+        const corpo = encodeURIComponent(
+            `Olá Fábio,\n\n` +
+            `Confirmo minha opção de pagamento para o Suporte Remoto:\n` +
+            `- Forma de Pagamento: ${formaPagamentoSelecionada}\n` +
+            `- Valor: R$ 50,00 (Taxa Antecipada de Suporte Remoto)\n` +
+            `- Aceite dos Termos: Concordo com o pagamento antecipado de R$ 50,00 mediante aceitação/aprovação do acesso remoto e conclusão com sucesso da demanda, ciente de que, caso a demanda não seja realizada, terei devolução imediata do valor pago.\n\n` +
+            `Atenciosamente,`
+        );
+
+        window.location.href = `mailto:fabio.goncalves@outlook.com?subject=${assunto}&body=${corpo}`;
+    }
+
     function copiarChavePix(valor, tipo) {
         navigator.clipboard.writeText(valor).then(() => {
             alert(`Chave PIX (${tipo}) copiada com sucesso:\n${valor}`);
         });
     }
 
-    function baixarVCard() {
+    async function baixarVCard() {
         const vcard = [
             "BEGIN:VCARD",
             "VERSION:3.0",
-            "N:Gonçalves;Fábio;;;",
+            "N:Gonçalves;Fábio;de Magalhães;;",
             "FN:FABIODMG $UPORT& - Suporte TI",
             "ORG:FABIODMG $UPORT&",
             "TITLE:Analista de Suporte de TI",
             "TEL;TYPE=CELL,VOICE,WHATSAPP:+5521995042184",
             "EMAIL;TYPE=PREF,INTERNET:fabio.goncalves@outlook.com",
+            "ADR;TYPE=WORK:;;São Gonçalo & Niterói;Rio de Janeiro;RJ;;Brasil",
             "URL:https://fabinhonit-web.github.io/fabiodmg-suporte/",
+            "NOTE:Central de Atendimento & Suporte Técnico TI (Remoto via AnyDesk e Presencial).",
             "END:VCARD"
         ].join("\r\n");
 
+        const fileName = "FABIODMG_SUPORTE_TI.vcf";
         const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+
+        // Suporte aprimorado para iPhone (iOS Safari) e Android via compartilhamento nativo de arquivo
+        try {
+            const vcfFile = new File([blob], fileName, { type: "text/vcard" });
+            if (navigator.canShare && navigator.canShare({ files: [vcfFile] })) {
+                await navigator.share({
+                    title: "Contato FABIODMG $UPORT&",
+                    text: "Salve o contato do Suporte Técnico TI na sua agenda.",
+                    files: [vcfFile]
+                });
+                return;
+            }
+        } catch (err) {
+            if (err && err.name === "AbortError") return;
+        }
+
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+        if (isIOS) {
+            const dataUrl = "data:text/vcard;charset=utf-8," + encodeURIComponent(vcard);
+            window.location.href = dataUrl;
+            return;
+        }
+
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = "FABIODMG_SUPORTE_TI.vcf";
+        link.download = fileName;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function compartilharApp() {
+        const shareData = {
+            title: "FABIODMG $UPORT& | Suporte TI",
+            text: "Acesse a Central de Atendimento, Chamados e Suporte Remoto TI:",
+            url: "https://fabinhonit-web.github.io/fabiodmg-suporte/"
+        };
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+                return;
+            } catch (e) {}
+        }
+        navigator.clipboard.writeText(shareData.url).then(() => {
+            alert("Link do App copiado para a área de transferência:\n" + shareData.url);
+        });
     }
 </script>
 
