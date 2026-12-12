@@ -1021,6 +1021,160 @@
         }
 
 
+        /* CARD PROTOCOLO ATIVO (ABA CHAMADO) */
+        .protocol-active-bar {
+            background-color: #0b1324;
+            border: 1px solid #26334d;
+            border-left: 4px solid #38bdf8;
+            border-radius: var(--radius-sm);
+            padding: 0.85rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .protocol-info-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .protocol-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+        }
+
+        .protocol-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #38bdf8;
+            letter-spacing: 0.4px;
+        }
+
+        .protocol-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-proto-sm {
+            min-height: 36px;
+            padding: 0.4rem 0.75rem;
+            border-radius: 7px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            transition: all 0.15s ease;
+        }
+
+        .btn-proto-copy {
+            background-color: #1e293b;
+            border: 1px solid #475569;
+            color: #f8fafc;
+        }
+
+        .btn-proto-copy:hover {
+            border-color: #38bdf8;
+            color: #38bdf8;
+        }
+
+        .btn-proto-new {
+            background-color: rgba(37, 99, 235, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            color: #60a5fa;
+        }
+
+        .btn-proto-new:hover {
+            background-color: rgba(37, 99, 235, 0.32);
+            color: #93c5fd;
+        }
+
+        body.light-theme .protocol-active-bar {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+            border-left-color: #2563eb;
+        }
+
+        body.light-theme .protocol-code {
+            color: #1d4ed8;
+        }
+
+        body.light-theme .btn-proto-copy {
+            background-color: #ffffff;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        body.light-theme .btn-proto-new {
+            background-color: #dbeafe;
+            border-color: #93c5fd;
+            color: #1d4ed8;
+        }
+
+        /* QR CODE PIX & LINK DE CARTÃO */
+        .pix-qr-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            margin: 0.35rem 0;
+        }
+
+        .pix-qr-frame {
+            background-color: #ffffff;
+            padding: 0.55rem;
+            border-radius: 12px;
+            border: 2px solid #22c55e;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pix-qr-frame img {
+            width: 176px;
+            height: 176px;
+            display: block;
+        }
+
+        .pix-qr-caption {
+            font-size: 0.75rem;
+            color: #86efac;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        body.light-theme .pix-qr-caption {
+            color: #15803d;
+        }
+
+        .card-link-box {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: var(--radius-sm);
+            padding: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        body.light-theme .card-link-box {
+            background-color: #ffffff;
+            border-color: #cbd5e1;
+        }
+
         /* ABA PAGAMENTO - LAYOUT IDÊNTICO AOS PRINTS */
         .pay-guarantee-card {
             background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(19, 28, 49, 0.95) 100%);
@@ -1468,6 +1622,21 @@
                     <p class="panel-subtitle">Preencha os dados abaixo para enviar sua solicitação diretamente para o atendimento.</p>
                 </div>
 
+                <div class="protocol-active-bar" role="region" aria-label="Protocolo Ativo do Chamado">
+                    <div class="protocol-info-group">
+                        <span class="protocol-label">Protocolo Ativo</span>
+                        <span id="protocoloAtivoTexto" class="protocol-code">#TI-2026-830</span>
+                    </div>
+                    <div class="protocol-actions">
+                        <button type="button" id="btnCopiarProtocolo" class="btn-proto-sm btn-proto-copy" onclick="copiarProtocoloAtivo()">
+                            📋 Copiar
+                        </button>
+                        <button type="button" class="btn-proto-sm btn-proto-new" onclick="gerarNovoProtocolo()">
+                            🔄 Novo ID
+                        </button>
+                    </div>
+                </div>
+
                 <div class="remote-fee-notice" role="note">
                     <div>
                         <strong>💳 Taxa de Atendimento Remoto:</strong> Caso o acesso remoto seja aceito e aprovado por você, será cobrada uma taxa antecipada de <strong>R$ 50,00</strong> (sujeita à conclusão com sucesso da demanda; devolução imediata caso o problema não seja resolvido).
@@ -1767,20 +1936,42 @@
 
                 <!-- DETALHE DINÂMICO DA FORMA SELECIONADA -->
                 <div id="payDetailPix" class="pay-detail-panel">
-                    <div class="pay-detail-label">Chave PIX (Celular / WhatsApp):</div>
+                    <div class="pay-detail-label">QR Code PIX &amp; Chave (Celular / WhatsApp):</div>
+
+                    <div class="pix-qr-wrapper">
+                        <div class="pix-qr-frame">
+                            <img src="data:image/png;base64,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PgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAoU30AAABlqg8AAKBM9QEAAJSpPgAAgDLVBwAAUKb6AAAAylQfAABAmeoDAAAo+zcVpFANPeOpXAAAAABJRU5ErkJggg==" alt="QR Code PIX R$ 50,00 - FABIODMG $UPORT&amp;">
+                        </div>
+                        <div class="pix-qr-caption">📱 Aponte a câmera do app do seu banco (R$ 50,00)</div>
+                    </div>
+
                     <div class="pay-detail-key">21995042184</div>
                     <div class="pay-detail-owner">
                         Favorecido: <strong>Fábio de Magalhães Gonçalves (FABIODMG $UPORT&amp;)</strong> • Valor: <strong>R$ 50,00</strong>
                     </div>
-                    <button type="button" class="btn-copy-dark" onclick="copiarChavePix('21995042184', 'Celular / WhatsApp', this)">
-                        📋 Copiar Chave PIX (21995042184)
-                    </button>
+
+                    <div class="action-stack">
+                        <button type="button" class="btn-copy-dark" onclick="copiarChavePix('21995042184', 'Celular / WhatsApp', this)">
+                            📋 Copiar Chave PIX (21995042184)
+                        </button>
+                        <button type="button" class="btn-copy-dark" onclick="copiarPixCopiaECola(this)">
+                            💠 Copiar Código PIX Copia e Cola (R$ 50,00)
+                        </button>
+                    </div>
                 </div>
 
                 <div id="payDetailOutro" class="pay-detail-panel" style="display: none;">
-                    <div id="payOutroTitulo" class="pay-detail-label">Cartão de Crédito</div>
+                    <div id="payOutroTitulo" class="pay-detail-label">Cartão de Crédito — Valor: R$ 50,00</div>
                     <div id="payOutroDesc" class="pay-detail-owner" style="text-align: left;">
-                        Clique em um dos botões abaixo para solicitar o link de pagamento seguro ou dados bancários no valor de <strong>R$ 50,00</strong>.
+                        Clique no botão abaixo para abrir ou solicitar o <strong>link de pagamento seguro por cartão</strong> no valor de <strong>R$ 50,00</strong>.
+                    </div>
+                    <div id="payCardLinkContainer" class="card-link-box">
+                        <a id="btnAbrirLinkCartao" href="https://wa.me/5521995042184?text=Ol%C3%A1%20F%C3%A1bio%2C%20gostaria%20do%20link%20seguro%20de%20pagamento%20no%20cart%C3%A3o%20no%20valor%20de%20R%24%2050%2C00%20para%20o%20Suporte%20Remoto." target="_blank" rel="noopener" class="btn-block btn-blue">
+                            🔗 Acessar / Solicitar Link de Pagamento no Cartão (R$ 50,00)
+                        </a>
+                        <button type="button" class="btn-copy-dark" onclick="copiarLinkCartao(this)">
+                            📋 Copiar Link de Solicitação de Pagamento (Cartão)
+                        </button>
                     </div>
                 </div>
 
@@ -1877,7 +2068,7 @@
 
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js?v=20261211r8').then((reg) => {
+            navigator.serviceWorker.register('./sw.js?v=20261211r9').then((reg) => {
                 reg.update();
             }).catch(() => {});
         });
@@ -2186,8 +2377,13 @@
             ? `Sim (${arquivoAnexado.name} — enviarei a imagem na sequência)`
             : 'Não anexado';
 
+        const protocoloAtual = document.getElementById('protocoloAtivoTexto')
+            ? document.getElementById('protocoloAtivoTexto').textContent.trim()
+            : '#TI-2026-830';
+
         const textoPuro =
             `*NOVO CHAMADO - FABIODMG $UPORT&*\n` +
+            `*Protocolo:* ${protocoloAtual}\n` +
             `*Cliente:* ${nome}\n` +
             `*WhatsApp:* ${tel}\n` +
             `*ID AnyDesk:* ${anydesk}\n` +
@@ -2237,11 +2433,20 @@
             if (panelPix) panelPix.style.display = 'none';
             if (panelOutro) panelOutro.style.display = 'flex';
             if (outroTitulo) outroTitulo.textContent = `${forma} — Valor: R$ 50,00`;
+            const cardBox = document.getElementById('payCardLinkContainer');
+            const btnLinkCartao = document.getElementById('btnAbrirLinkCartao');
             if (outroDesc) {
                 if (forma === 'Transferência') {
+                    if (cardBox) cardBox.style.display = 'none';
                     outroDesc.innerHTML = 'Clique abaixo para receber os <strong>dados bancários</strong> para transferência no valor de <strong>R$ 50,00</strong> (Favorecido: Fábio de Magalhães Gonçalves).';
                 } else {
-                    outroDesc.innerHTML = `Clique abaixo para solicitar o <strong>link de pagamento seguro (${forma})</strong> no valor de <strong>R$ 50,00</strong>.`;
+                    if (cardBox) cardBox.style.display = 'flex';
+                    if (btnLinkCartao) {
+                        const msgCartao = encodeURIComponent(`Olá Fábio, gostaria do link seguro de pagamento via ${forma} no valor de R$ 50,00 para o Suporte Remoto.`);
+                        btnLinkCartao.href = `https://wa.me/5521995042184?text=${msgCartao}`;
+                        btnLinkCartao.textContent = `🔗 Abrir Link de Pagamento (${forma} - R$ 50,00)`;
+                    }
+                    outroDesc.innerHTML = `Use o link direto abaixo ou confirme para receber o <strong>link de pagamento seguro (${forma})</strong> no valor de <strong>R$ 50,00</strong>.`;
                 }
             }
         }
@@ -2371,6 +2576,70 @@
         }
         navigator.clipboard.writeText(shareData.url).then(() => {
             alert("Link do App copiado para a área de transferência:\n" + shareData.url);
+        });
+    }
+
+    const PIX_BRCODE_50 = "00020101021126360014br.gov.bcb.pix0114+5521995042184520400005303986540550.005802BR5920FABIO DE M GONCALVES6011SAO GONCALO62150511SUPORTETI506304DE54";
+
+    function copiarProtocoloAtivo() {
+        const el = document.getElementById('protocoloAtivoTexto');
+        const btn = document.getElementById('btnCopiarProtocolo');
+        if (!el) return;
+        const proto = el.textContent.trim();
+        navigator.clipboard.writeText(proto).then(() => {
+            if (btn) {
+                const orig = btn.innerHTML;
+                btn.innerHTML = '✅ Copiado!';
+                setTimeout(() => { btn.innerHTML = orig; }, 2000);
+            }
+        }).catch(() => {
+            prompt('Copie o número de protocolo:', proto);
+        });
+    }
+
+    function gerarNovoProtocolo() {
+        const el = document.getElementById('protocoloAtivoTexto');
+        if (!el) return;
+        const atual = el.textContent.trim();
+        let novoNum = Math.floor(100 + Math.random() * 900);
+        let novoProto = `#TI-2026-${novoNum}`;
+        while (novoProto === atual) {
+            novoNum = Math.floor(100 + Math.random() * 900);
+            novoProto = `#TI-2026-${novoNum}`;
+        }
+        el.textContent = novoProto;
+    }
+
+    function copiarPixCopiaECola(btnEl) {
+        navigator.clipboard.writeText(PIX_BRCODE_50).then(() => {
+            if (btnEl) {
+                const orig = btnEl.innerHTML;
+                btnEl.innerHTML = '✅ Código PIX Copia e Cola Copiado!';
+                btnEl.style.borderColor = '#22c55e';
+                btnEl.style.color = '#4ade80';
+                setTimeout(() => {
+                    btnEl.innerHTML = orig;
+                    btnEl.style.borderColor = '';
+                    btnEl.style.color = '';
+                }, 2600);
+            }
+            alert('Código PIX Copia e Cola (R$ 50,00) copiado! Cole na opção "PIX Copia e Cola" do aplicativo do seu banco.');
+        }).catch(() => {
+            prompt('Copie o código PIX Copia e Cola abaixo:', PIX_BRCODE_50);
+        });
+    }
+
+    function copiarLinkCartao(btnEl) {
+        const btnLink = document.getElementById('btnAbrirLinkCartao');
+        const linkUrl = btnLink ? btnLink.href : 'https://wa.me/5521995042184';
+        navigator.clipboard.writeText(linkUrl).then(() => {
+            if (btnEl) {
+                const orig = btnEl.innerHTML;
+                btnEl.innerHTML = '✅ Link de Pagamento Copiado!';
+                setTimeout(() => { btnEl.innerHTML = orig; }, 2200);
+            }
+        }).catch(() => {
+            prompt('Copie o link abaixo:', linkUrl);
         });
     }
 </script>
