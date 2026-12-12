@@ -477,6 +477,65 @@
             cursor: pointer;
         }
 
+        /* AVISO TAXA DE ATENDIMENTO REMOTO (ABA CHAMADO) */
+        .remote-fee-notice {
+            background-color: rgba(37, 99, 235, 0.12);
+            border: 1px solid rgba(59, 130, 246, 0.45);
+            border-left: 4px solid #3b82f6;
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 1rem;
+            font-size: 0.82rem;
+            color: #e2e8f0;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .remote-fee-notice strong {
+            color: #93c5fd;
+        }
+
+        .remote-fee-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: none;
+            border: none;
+            padding: 0;
+            color: #60a5fa;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            text-decoration: underline;
+            align-self: flex-start;
+            transition: color 0.15s ease;
+        }
+
+        .remote-fee-link:hover {
+            color: #93c5fd;
+        }
+
+        body.light-theme .remote-fee-notice {
+            background-color: #eff6ff;
+            border-color: #93c5fd;
+            border-left-color: #2563eb;
+            color: #1e293b;
+        }
+
+        body.light-theme .remote-fee-notice strong {
+            color: #1d4ed8;
+        }
+
+        body.light-theme .remote-fee-link {
+            color: #1d4ed8;
+        }
+
+        body.light-theme .remote-fee-link:hover {
+            color: #1e40af;
+        }
+
         /* ÁREA DE UPLOAD DE FOTO / PRINT DA TELA */
         .file-upload-box {
             background-color: #0f172a;
@@ -838,7 +897,7 @@
     <header class="app-header">
         <div class="brand-info">
             <h1>FABIODMG $UPORT&amp;</h1>
-            <p>Central de Atendimento &amp; Suporte TI • São Gonçalo &amp; Niterói</p>
+            <p>Atendimento &amp; Manutençao em Suporte TI</p>
         </div>
         <div class="header-controls">
             <div id="statusToggle" class="status-badge" onclick="alternarStatus()" title="Clique para alternar Online/Offline">
@@ -909,6 +968,15 @@
                 <div class="panel-header">
                     <h2 class="panel-title">📋 Abrir Novo Chamado Técnico</h2>
                     <p class="panel-subtitle">Preencha os dados abaixo para enviar sua solicitação diretamente para o atendimento.</p>
+                </div>
+
+                <div class="remote-fee-notice" role="note">
+                    <div>
+                        <strong>💳 Taxa de Atendimento Remoto:</strong> Caso o acesso remoto seja aceito e aprovado por você, será cobrada uma taxa antecipada de <strong>R$ 50,00</strong> (sujeita à conclusão com sucesso da demanda; devolução imediata caso o problema não seja resolvido).
+                    </div>
+                    <button type="button" class="remote-fee-link" onclick="irParaAbaIndex(4)">
+                        Ver opções de pagamento e termos completos →
+                    </button>
                 </div>
                 <form class="form-stack" onsubmit="enviarChamadoWpp(event)">
                     <div class="form-group">
