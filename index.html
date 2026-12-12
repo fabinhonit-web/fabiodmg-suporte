@@ -1772,7 +1772,7 @@
                     <div class="pay-detail-owner">
                         Favorecido: <strong>Fábio de Magalhães Gonçalves (FABIODMG $UPORT&amp;)</strong> • Valor: <strong>R$ 50,00</strong>
                     </div>
-                    <button type="button" class="btn-copy-dark" onclick="copiarChavePix('21995042184', 'Celular / WhatsApp')">
+                    <button type="button" class="btn-copy-dark" onclick="copiarChavePix('21995042184', 'Celular / WhatsApp', this)">
                         📋 Copiar Chave PIX (21995042184)
                     </button>
                 </div>
@@ -1877,7 +1877,7 @@
 
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('./sw.js?v=20261211r7').then((reg) => {
+            navigator.serviceWorker.register('./sw.js?v=20261211r8').then((reg) => {
                 reg.update();
             }).catch(() => {});
         });
@@ -2287,9 +2287,22 @@
         window.location.href = `mailto:fabio.goncalves@outlook.com?subject=${assunto}&body=${corpo}`;
     }
 
-    function copiarChavePix(valor, tipo) {
+    function copiarChavePix(valor, tipo, btnEl) {
         navigator.clipboard.writeText(valor).then(() => {
+            if (btnEl) {
+                const originalText = btnEl.innerHTML;
+                btnEl.innerHTML = '✅ Chave PIX Copiada: ' + valor;
+                btnEl.style.borderColor = '#22c55e';
+                btnEl.style.color = '#4ade80';
+                setTimeout(() => {
+                    btnEl.innerHTML = originalText;
+                    btnEl.style.borderColor = '';
+                    btnEl.style.color = '';
+                }, 2600);
+            }
             alert(`Chave PIX (${tipo}) copiada com sucesso:\n${valor}`);
+        }).catch(() => {
+            prompt('Copie a Chave PIX abaixo:', valor);
         });
     }
 
